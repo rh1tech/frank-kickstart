@@ -7,7 +7,7 @@
   "authors": [
     "Mikhail Matveev"
   ],
-  "psram": "optional",
+  "psram": "required",
   "audio": [],
   "text": {
     "en": {
@@ -17,7 +17,7 @@
       "highlights": [
         "Choose a firmware on the screen, wait a moment, and it starts.",
         "Shows a cover and a description for each one.",
-        "Up to 128 firmware files with PSRAM, 16 without.",
+        "Up to 128 firmware files. The board needs 8 MB of PSRAM.",
         "USB or PS/2 keyboard; NES, SNES and USB gamepads."
       ]
     },
@@ -28,7 +28,7 @@
       "highlights": [
         "Выбираете прошивку на экране, немного ждёте — и она запускается.",
         "У каждой — обложка и описание.",
-        "До 128 прошивок с PSRAM, 16 без неё.",
+        "До 128 файлов прошивок. Плате нужны 8 МБ PSRAM.",
         "Клавиатура USB или PS/2; геймпады NES, SNES и USB."
       ]
     },
@@ -39,7 +39,7 @@
       "highlights": [
         "Обираєте прошивку на екрані, трохи чекаєте — і вона запускається.",
         "Кожна має обкладинку й опис.",
-        "До 128 прошивок із PSRAM, 16 без неї.",
+        "До 128 файлів прошивок. Платі потрібні 8 МБ PSRAM.",
         "Клавіатура USB або PS/2; геймпади NES, SNES і USB."
       ]
     },
@@ -50,7 +50,7 @@
       "highlights": [
         "Выбіраеце прашыўку на экране, трохі чакаеце — і яна запускаецца.",
         "У кожнай — вокладка і апісанне.",
-        "Да 128 прашывак з PSRAM, 16 без яе.",
+        "Да 128 файлаў прашывак. Плаце патрэбныя 8 МБ PSRAM.",
         "Клавіятура USB або PS/2; геймпады NES, SNES і USB."
       ]
     },
@@ -61,7 +61,7 @@
       "highlights": [
         "Firmware auf dem Bildschirm wählen, kurz warten, und sie startet.",
         "Zeigt zu jeder ein Titelbild und eine Beschreibung.",
-        "Bis zu 128 Firmwares mit PSRAM, 16 ohne.",
+        "Bis zu 128 Firmware-Dateien. Die Platine braucht 8 MB PSRAM.",
         "Tastatur über USB oder PS/2; NES-, SNES- und USB-Gamepads."
       ]
     }
