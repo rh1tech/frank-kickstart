@@ -160,7 +160,7 @@ def save_bmp(im, path):
     print("%s: %dx%d, %d colours" % (path, q.width, q.height, len(q.getcolors(256) or [])))
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["image", "screenshot", "cutout"])
     ap.add_argument("input")
@@ -170,7 +170,7 @@ def main():
     ap.add_argument("--remove-bg", type=int, default=None, metavar="TOL",
                     help="cutout: take away the background from the edges (colour distance)")
     ap.add_argument("--margin", type=int, default=8)
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     src = Image.open(a.input)
     if a.mode == "cutout":
         save_cutout_bmp(cutout(src, a.margin, a.remove_bg), a.output)

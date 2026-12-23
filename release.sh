@@ -10,8 +10,11 @@
 #
 # The release images, one a board.
 #
-# Usage: ./release.sh [A.BB] [--publish]   (asks when the version is not given)
-# Output: release/<board>_frank-kickstart_A_BB.uf2
+# Usage: ./release.sh [A.BB] [--publish] [--no-sync]   (asks when the version is not given)
+# Output: release/<board>_frank-kickstart_A_BB.uf2 and release/frank-kickstart_sdcard_A_BB.zip
+#
+# The SD card's firmware list is brought up to date from the FRANK firmware hub
+# first (tools/sync_catalog.py); --no-sync leaves it as it is.
 
 
 set -e
@@ -28,10 +31,12 @@ NC='\033[0m' # No Color
 
 # --publish: also tag vVERSION, push the tag and make a GitHub release (gh)
 PUBLISH=0
+SYNC=1
 ARGS=()
 for a in "$@"; do
     case "$a" in
         --publish) PUBLISH=1 ;;
+        --no-sync) SYNC=0 ;;
         *) ARGS+=("$a") ;;
     esac
 done
@@ -101,6 +106,12 @@ VERSION="${MAJOR}_$(printf '%02d' $MINOR)"
 echo ""
 echo -e "${GREEN}Building release version: ${MAJOR}.$(printf '%02d' $MINOR)${NC}"
 
+if [[ $SYNC -eq 1 ]]; then
+    echo ""
+    echo -e "${CYAN}Firmware list from the hub${NC}"
+    python3 tools/sync_catalog.py || { echo -e "${RED}The hub could not be read (--no-sync: release without it)${NC}"; exit 1; }
+fi
+
 # Save new version
 echo "$MAJOR $MINOR" > "$VERSION_FILE"
 
@@ -153,11 +164,16 @@ rm -rf "$BUILD"
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 if [[ $FAILED -gt 0 ]]; then echo -e "${RED}$FAILED variant(s) failed${NC}"; exit 1; fi
+# The kickstart folder for the SD card: texts, covers, music; no UF2s
+SDZIP="frank-kickstart_sdcard_${VERSION}.zip"
+rm -f "$RELEASE_DIR/$SDZIP"
+(cd sdcard && zip -rq "$RELEASE_DIR/$SDZIP" kickstart -x '*/.*' '*.uf2')
+SUCCEEDED+=("$SDZIP")
 echo -e "${GREEN}Release build complete!${NC}"
 echo ""
 echo "Release files in: $RELEASE_DIR/"
 echo ""
-ls -la "$RELEASE_DIR"/*_frank-kickstart*_${VERSION}.uf2 2>/dev/null | awk '{print "  " $9 " (" $5 " bytes)"}'
+ls -la "$RELEASE_DIR"/*frank-kickstart*_${VERSION}.{uf2,zip} 2>/dev/null | awk '{print "  " $9 " (" $5 " bytes)"}'
 echo ""
 echo -e "Version: ${CYAN}${MAJOR}.$(printf '%02d' $MINOR)${NC}"
 
@@ -173,12 +189,12 @@ A UF2 firmware launcher for the FRANK boards and their relatives (RP2350, 16 MB 
 1. Pick the image of your board (the first letters of its name; the README lists them).
    Hold BOOTSEL, plug the board in, and copy it to the RP2350 drive (or
    \`picotool load -f FILE.uf2\`).
-2. Copy \`sdcard/kickstart\` from the repository to the SD card (FAT32 or exFAT), and the
-   firmware you want beside it, or into \`/uf2/<board>\` (docs/FIRMWARE.md).
+2. Unpack \`${SDZIP}\` onto the SD card (FAT32 or exFAT), and put the
+   firmware you want into its \`kickstart\` folder, or into \`/uf2/<board>\` (docs/FIRMWARE.md).
 3. Start the board and choose.
 NOTES_EOF
-    git add "$VERSION_FILE"
-    git commit -m "Release ${VDOT}" -- "$VERSION_FILE" || true
+    git add "$VERSION_FILE" sdcard/kickstart docs/FIRMWARE.md docs/COVERS.md
+    git commit -m "Release ${VDOT}" -- "$VERSION_FILE" sdcard/kickstart docs/FIRMWARE.md docs/COVERS.md || true
     git tag -a "$TAG" -m "frank-kickstart ${VDOT}"
     git push origin HEAD "$TAG"
     gh release create "$TAG" "${SUCCEEDED[@]/#/$RELEASE_DIR/}" --title "frank-kickstart ${VDOT}" --notes-file "$NOTES"

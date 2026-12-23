@@ -14,6 +14,19 @@ firmware that erases or programs anything in that range at run time destroys
 the launcher. The launcher's own UF2 check only covers the image, not what the
 firmware writes later.
 
+## Current releases
+
+From the [FRANK firmware hub](https://github.com/rh1tech/frank-firmware),
+rewritten by `tools/sync_catalog.py` for every launcher release.
+`tools/sync_catalog.py --uf2 m2 /Volumes/CARD` puts the files for a board on a
+card.
+
+<!-- hub:begin (tools/sync_catalog.py) -->
+<!-- hub:end -->
+
+The tables below are the hand-made notes of what each firmware does to the
+flash; their versions are the ones that were checked.
+
 ## All rh1tech firmware repositories
 
 Board tokens come from the release asset names: `m1`/`m1p2` → M1,

@@ -18,3 +18,4 @@ third_party/
 sdcard/kickstart/*.uf2
 # Host renders (tools/host_render.sh)
 build-host/
+__pycache__/

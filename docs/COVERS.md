@@ -4,6 +4,7 @@ The cover images in `sdcard/kickstart/*.bmp` are made from the pictures below wi
 (cut out, scaled, reduced to 128 colours). Photos are used under their licences; game box art and three
 non-free hardware photos (alf, ecat-e85, ecat-irisha) are the copyright of their owners and are used only to identify the firmware.
 
+<!-- hub:begin (tools/sync_catalog.py) -->
 | Entry | Picture | Author | Licence | Notes |
 |---|---|---|---|---|
 | 386 | [File:Compaq_Deskpro_386_16Mhz_edit.jpg](https://commons.wikimedia.org/wiki/File:Compaq_Deskpro_386_16Mhz_edit.jpg) | Tecnoxarxa | CC0 | Compaq Deskpro 386 with monitor and keyboard; BiRefNet background removal, cutout; Commons file: Compaq Deskpro 386 16Mhz edit.jpg |
@@ -70,4 +71,10 @@ non-free hardware photos (alf, ecat-e85, ecat-irisha) are the copyright of their
 | redneck | `frank-redneck/screenshots/game1.png` | Mikhail Matveev | the picture in it: the game's or system's owners, used for identification | the firmware's own screen; screenshot mode |
 | shadowwarrior | `frank-shadowwarrior/screenshots/menu.png` | Mikhail Matveev | the picture in it: the game's or system's owners, used for identification | the firmware's own screen; screenshot mode |
 | xcom | `frank-xcom/screenshots/battle_ufo.png` | Mikhail Matveev | the picture in it: the game's or system's owners, used for identification | the firmware's own screen; screenshot mode |
+<!-- hub:end -->
+
+Not in the hub:
+
+| Entry | Picture | Author | Licence | Notes |
+|---|---|---|---|---|
 | emu80-* | frank-emu80's welcome drawing of each machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |
