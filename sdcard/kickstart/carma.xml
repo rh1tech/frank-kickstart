@@ -1,0 +1,9 @@
+<firmware>
+  <title>Carmageddon</title>
+  <version>1.05</version>
+  <author>Mikhail Matveev; Jeff Harris</author>
+  <website>https://github.com/rh1tech/frank-carma</website>
+  <description>The 1997 racing game on dethrace. Needs the game's own folder in /carma.</description>
+  <controls>USB or PS/2 keyboard, gamepads. F12: settings.</controls>
+  <boards>m1 m2 z0 na nb fz fn af ol</boards>
+</firmware>

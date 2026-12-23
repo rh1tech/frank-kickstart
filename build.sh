@@ -1,16 +1,49 @@
 #!/bin/bash
-# frank-kickstart build: ./build.sh [M1|M2|Z0] [extra cmake options]
-#   M2 (default): HSTX video; M1, Z0: PIO video. -DVIDEO_BACKEND=PIO on M2
-#   tests the M1/Z0 driver. The video test patterns: make -C build frank-kickstart-vtest
-set -e
-BOARD_VARIANT="${1:-M2}"
-case "$BOARD_VARIANT" in
-    M1|M2|Z0) ;;
-    *) echo "usage: $0 [M1|M2|Z0] [cmake options]"; exit 1 ;;
-esac
-shift || true
-rm -rf ./build
-mkdir build
-cd build
-cmake -DBOARD_VARIANT=${BOARD_VARIANT} "$@" ..
-make -j$(sysctl -n hw.ncpu 2>/dev/null || nproc) frank-kickstart
+#
+# frank-kickstart — a UF2 firmware launcher for RP2350
+#
+# Copyright (c) 2026 Mikhail Matveev <xtreme@rh1.tech>
+# https://github.com/rh1tech/frank-kickstart
+#
+# Licensed under the GNU General Public License v3.0 or later.
+# See LICENSE for the full license text.
+#
+# Usage: ./build.sh [BOARD] [usb] [-clean] [cmake options...]
+#   BOARD    M1 M2 NA NB FZ FN Z0 OP AF OL PB (default M2)
+#   usb      a development build: the USB CDC console on the native port
+#            ("~BOOT~", "~C help~"), the keyboard on PS/2 or PIO-USB.
+#            Without it the native port is the keyboard's and the gamepads'.
+#   -clean   start the build directory over
+# Output: build/<board>[-usb]/<board>_frank-kickstart.uf2
+# FRANK_SDK may point at another frank-sdk checkout (default: ./frank-sdk).
+
+set -euo pipefail
+cd "$(dirname "$0")"
+BOARD=M2; USB=0; CLEAN=0; OPTS=()
+for a in "$@"; do
+    case $a in
+        usb) USB=1 ;;
+        -clean) CLEAN=1 ;;
+        -D*) OPTS+=("$a") ;;
+        -h|--help) sed -n 11,20p "$0"; exit 0 ;;
+        *) BOARD=$(echo "$a" | tr a-z A-Z) ;;
+    esac
+done
+B=build/$(echo "$BOARD" | tr A-Z a-z)
+[ $USB = 1 ] && B=$B-usb && OPTS+=(-DFRANK_CONSOLE=usb)
+[ $CLEAN = 1 ] && rm -rf "$B"
+mkdir -p build
+# The shell may export a stale PICO_SDK_PATH; use it only if it exists.
+[ -d "${PICO_SDK_PATH:-}" ] || PICO_SDK_PATH="$HOME/pico/pico-sdk"
+cmake -S . -B "$B" -G Ninja -DFRANK_BOARD="$BOARD" \
+    -DPICO_SDK_PATH="$PICO_SDK_PATH" ${FRANK_SDK:+-DFRANK_SDK_PATH=$FRANK_SDK} ${OPTS[@]+"${OPTS[@]}"} \
+    > "$B.cmake.log" 2>&1 || { tail -20 "$B.cmake.log"; exit 1; }
+grep "frank-kickstart: " "$B.cmake.log" | sed 's/^-- //'
+if ! ninja -C "$B" > "$B.build.log" 2>&1; then
+    grep -E "error|FAILED|undefined|overflow" "$B.build.log" | cut -c1-300 | head -20
+    echo "build failed: $B.build.log" >&2; exit 1
+fi
+grep -E "warning:" "$B.build.log" | grep -v "pico-sdk/\|frank-sdk/" || true
+grep -E "^ +(RAM|FLASH|PSRAM):" "$B.build.log" | sed 's/^ */  /'
+python3 tools/check_ram.py "$B"/*_frank-kickstart.elf
+ls -1 "$B"/*.uf2

@@ -5,71 +5,81 @@
  * https://rh1.tech
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
-#include <stdio.h>
-#include "pico/stdlib.h"
-#include "hardware/clocks.h"
-#include "board_config.h"
+#include <stdlib.h>
+#include <string.h>
+#include "frank/input.h"
+#include "frank/platform.h"
 #include "input.h"
-#include "nespad.h"
-#include "platform.h"
-#include "ps2kbd_wrapper.h"
-#ifdef USB_HID_ENABLED
-#include "usbhid.h"
-#endif
+#include "pico/stdlib.h"
+
+/* ---- the console: "~C k left a~", each held 100 ms, the next 80 ms after ---- */
+
+#define QUEUE 16
+static uint32_t queue[QUEUE], queue_now;
+static int q_head, q_n;
+static uint64_t q_next;
+
+static void cmd_k(const char *a) {
+    static const struct { const char *name; uint32_t bit; } names[] = {
+        {"left", IN_LEFT}, {"right", IN_RIGHT}, {"up", IN_UP}, {"down", IN_DOWN}, {"a", IN_OK}, {"b", IN_BACK}, {"m", IN_MUSIC},
+    };
+    char buf[64];
+    strncpy(buf, a, sizeof buf - 1);
+    buf[sizeof buf - 1] = 0;
+    char *save = NULL;
+    for (char *w = strtok_r(buf, " ", &save); w; w = strtok_r(NULL, " ", &save))
+        for (unsigned i = 0; i < sizeof names / sizeof names[0]; i++)
+            if (!strcmp(w, names[i].name) && q_n < QUEUE) queue[(q_head + q_n++) % QUEUE] = names[i].bit;
+}
+
+static uint32_t queued(void) {
+    const uint64_t t = time_us_64();
+    if (t < q_next) return queue_now;
+    if (queue_now) {
+        queue_now = 0;
+        q_next = t + 80000;
+    } else if (q_n) {
+        queue_now = queue[q_head];
+        q_head = (q_head + 1) % QUEUE, q_n--;
+        q_next = t + 100000;
+    }
+    return queue_now;
+}
 
 void input_init(void) {
-    nespad_begin(clock_get_hz(clk_sys) / 1000, NESPAD_GPIO_CLK, NESPAD_GPIO_DATA, NESPAD_GPIO_LATCH);
-    ps2kbd_init();
-#ifdef USB_HID_ENABLED
-    usbhid_init();
-#endif
+    frank_input_init();
+    frank_console_add("k", cmd_k, "NAME...: press left right up down a b m");
 }
 
 uint32_t input_poll(void) {
+    static const struct { uint8_t key; uint8_t bit; } keys[] = {     /* HID usages */
+        {0x50, IN_LEFT}, {0x4F, IN_RIGHT}, {0x52, IN_UP}, {0x51, IN_DOWN}, {0x28, IN_OK}, {0x58, IN_OK}, {0x2C, IN_OK},
+        {0x29, IN_BACK}, {0x2A, IN_BACK}, {0x10, IN_MUSIC},
+    };
     uint32_t in = 0;
-    nespad_read();
-    uint32_t p = nespad_state;
-    if (p & DPAD_LEFT) in |= IN_LEFT;
-    if (p & DPAD_RIGHT) in |= IN_RIGHT;
-    if (p & DPAD_UP) in |= IN_UP;
-    if (p & DPAD_DOWN) in |= IN_DOWN;
-    if (p & (DPAD_A | DPAD_START)) in |= IN_OK;
-    if (p & DPAD_B) in |= IN_BACK;
-    if ((p & (DPAD_SELECT | DPAD_START)) == (DPAD_SELECT | DPAD_START)) in |= IN_BOOTSEL_COMBO;
-
-    ps2kbd_tick();
-    uint16_t k = ps2kbd_get_state();
-#ifdef USB_HID_ENABLED
-    usbhid_task();
-    k |= usbhid_get_kbd_state();
-    usbhid_gamepad_state_t g;
-    usbhid_get_gamepad_state(&g);
-    if (g.connected) {
-        if ((g.dpad & 0x04) || g.axis_x < -64) in |= IN_LEFT;
-        if ((g.dpad & 0x08) || g.axis_x > 64) in |= IN_RIGHT;
-        if ((g.dpad & 0x01) || g.axis_y < -64) in |= IN_UP;
-        if ((g.dpad & 0x02) || g.axis_y > 64) in |= IN_DOWN;
-        if (g.buttons & (0x01 | 0x40)) in |= IN_OK;
-        if (g.buttons & 0x02) in |= IN_BACK;
-        if ((g.buttons & 0xC0) == 0xC0) in |= IN_BOOTSEL_COMBO;
-    }
+    frank_console_poll(NULL, NULL);
+    frank_input_poll();
+    uint32_t p = frank_input_pad(0) | frank_input_pad(1);
+    int8_t axes[4];
+    frank_input_pad_axes(0, axes);
+    if (p & FRANK_PAD_LEFT || axes[0] < -64) in |= IN_LEFT;
+    if (p & FRANK_PAD_RIGHT || axes[0] > 64) in |= IN_RIGHT;
+    if (p & FRANK_PAD_UP || axes[1] < -64) in |= IN_UP;
+    if (p & FRANK_PAD_DOWN || axes[1] > 64) in |= IN_DOWN;
+    /* A is the right-hand button of a Nintendo pad and the lower of an Xbox one */
+    const uint32_t nes = 0
+#ifdef FRANK_HAS_NESPAD
+        | frank_input_pad_nes(0) | frank_input_pad_nes(1)
 #endif
-    if (k & KBD_STATE_LEFT) in |= IN_LEFT;
-    if (k & KBD_STATE_RIGHT) in |= IN_RIGHT;
-    if (k & KBD_STATE_UP) in |= IN_UP;
-    if (k & KBD_STATE_DOWN) in |= IN_DOWN;
-    if (k & (KBD_STATE_A | KBD_STATE_START)) in |= IN_OK;
-    if (k & (KBD_STATE_B | KBD_STATE_ESC)) in |= IN_BACK;
-    if (k & KBD_STATE_M) in |= IN_MUSIC;
-
-    /* the debug console: l/h left, r right, m music, Enter launches */
-    int c;
-    while ((c = getchar_timeout_us(0)) >= 0) {
-        platform_uart_cmd(c);
-        if (c == 'l' || c == 'h') in |= IN_LEFT;
-        if (c == 'r') in |= IN_RIGHT;
-        if (c == 'm') in |= IN_MUSIC;
-        if (c == '\r' || c == '\n') in |= IN_OK;
-    }
-    return in;
+        ;
+    const uint32_t usb = frank_input_pad_usb();
+    if (usb & (FRANK_PAD_SOUTH | FRANK_PAD_START) || nes & (FRANK_PAD_EAST | FRANK_PAD_START)) in |= IN_OK;
+    if (usb & FRANK_PAD_EAST || nes & FRANK_PAD_SOUTH) in |= IN_BACK;
+    p = usb | nes;
+    if ((p & (FRANK_PAD_SELECT | FRANK_PAD_START)) == (FRANK_PAD_SELECT | FRANK_PAD_START)) in |= IN_BOOTSEL_COMBO;
+    for (unsigned i = 0; i < sizeof keys / sizeof keys[0]; i++)
+        if (frank_input_key_held(keys[i].key)) in |= keys[i].bit;
+    frank_key_t ev;
+    while (frank_input_key(&ev)) {}
+    return in | queued();
 }

@@ -1,0 +1,9 @@
+<firmware>
+  <title>Macintosh</title>
+  <version>1.10</version>
+  <author>Mikhail Matveev</author>
+  <website>https://github.com/rh1tech/frank-mac</website>
+  <description>The Macintosh Plus, SE, Classic and II family. ROMs go in /mac/roms, disk images in /mac/disks.</description>
+  <controls>USB or PS/2 keyboard and mouse. F12: settings.</controls>
+  <boards>m1 m2 na nb fz fn op af ol</boards>
+</firmware>

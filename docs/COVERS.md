@@ -61,3 +61,13 @@ non-free hardware photos (alf, ecat-e85, ecat-irisha) are the copyright of their
 | watara | [File:Watara-Supervision-Tilted.jpg](https://commons.wikimedia.org/wiki/File:Watara-Supervision-Tilted.jpg) | Evan-Amos | Public domain | mkcover cutout --remove-bg 40 (white background) |
 | wolf3d | [File:Wolfenstein-3d.jpg](https://en.wikipedia.org/wiki/File:Wolfenstein-3d.jpg) | id Software / Apogee | box art, copyright id Software / Apogee, used for identification | PC box front, 251x396; image mode |
 | wswan | [File:WonderSwan-Color-Blue-Left.png](https://commons.wikimedia.org/wiki/File:WonderSwan-Color-Blue-Left.png) | Evan-Amos | CC0 | mkcover cutout (PNG alpha) |
+| neogeo | `frank-neogeo/screenshots/mslug.png` | Mikhail Matveev | the picture in it: the game's or system's owners, used for identification | the firmware's own screen; screenshot mode |
+| mac | `frank-mac/screenshots/macii.png` | Mikhail Matveev | the picture in it: the game's or system's owners, used for identification | the firmware's own screen; screenshot mode |
+| dk1 | `frank-dk1/screenshots/level.png` | Mikhail Matveev | the picture in it: the game's or system's owners, used for identification | the firmware's own screen; screenshot mode |
+| redalert | `frank-redalert/screenshots/battle.png` | Mikhail Matveev | the picture in it: the game's or system's owners, used for identification | the firmware's own screen; screenshot mode |
+| build | `frank-build/screenshots/duke3d.png` | Mikhail Matveev | the picture in it: the game's or system's owners, used for identification | the firmware's own screen; screenshot mode |
+| carma | `frank-carma/screenshots/race.png` | Mikhail Matveev | the picture in it: the game's or system's owners, used for identification | the firmware's own screen; screenshot mode |
+| redneck | `frank-redneck/screenshots/game1.png` | Mikhail Matveev | the picture in it: the game's or system's owners, used for identification | the firmware's own screen; screenshot mode |
+| shadowwarrior | `frank-shadowwarrior/screenshots/menu.png` | Mikhail Matveev | the picture in it: the game's or system's owners, used for identification | the firmware's own screen; screenshot mode |
+| xcom | `frank-xcom/screenshots/battle_ufo.png` | Mikhail Matveev | the picture in it: the game's or system's owners, used for identification | the firmware's own screen; screenshot mode |
+| emu80-* | frank-emu80's welcome drawing of each machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |

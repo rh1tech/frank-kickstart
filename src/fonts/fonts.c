@@ -5,7 +5,11 @@
 #include "font_small.h"
 #include "font_body.h"
 #include "font_bold.h"
+#ifdef FK_PACKED
+#include "packed.h"
+#else
 #include "font_title.h"
 #include "font_huge.h"
-#include "font_kick.h"
 #include "font_count.h"
+#endif
+#include "font_kick.h"

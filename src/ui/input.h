@@ -1,6 +1,6 @@
 /*
- * frank-kickstart - input: NES/SNES pad, PS/2 and USB keyboards, USB
- * gamepads and the debug UART, merged into one button state
+ * frank-kickstart - input: every keyboard and pad frank-sdk knows, and the
+ * console, merged into one button state
  *
  * Copyright (c) 2026 Mikhail Matveev <xtreme@rh1.tech>
  * https://rh1.tech
@@ -18,12 +18,11 @@
 #define IN_OK    0x10   /* A, Start, Enter */
 #define IN_BACK  0x20   /* B, Esc */
 #define IN_BOOTSEL_COMBO 0x40 /* Select+Start held: BOOTSEL after 3 s (main.c) */
-#define IN_MUSIC 0x80   /* M: music on/off */
+#define IN_MUSIC 0x80   /* M: the music's output */
 
 void input_init(void);
 
-/* The buttons held now (polls every source; feeds UART bytes to
- * platform_uart_cmd). */
+/* The buttons held now (polls every source, the console too). */
 uint32_t input_poll(void);
 
 #endif

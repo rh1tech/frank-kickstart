@@ -7,13 +7,19 @@
  */
 #include <string.h>
 #include "ff.h"
+#include "frank/storage.h"
+#include "pico/stdlib.h"
 #include "fsio.h"
 
-static FATFS fs;
-static DIR dir;
+static FFDIR dir;
 
 bool fsio_mount(void) {
-    return f_mount(&fs, "", 1) == FR_OK;
+    /* a card just powered may need a second try */
+    for (int i = 0; i < 3; i++) {
+        if (frank_sd_mount() == FR_OK) return true;
+        sleep_ms(100);
+    }
+    return false;
 }
 
 void fsio_unmount(void) {

@@ -1,9 +1,11 @@
 # Firmware compatibility
 
-What frank-kickstart can install and launch, checked against each repository's
-latest GitHub release (16 November 2026). The launcher runs only on the **M1,
-M2 and Z0** RP2350 boards. RP2040 and RISC-V images are refused, and so is any
-image that reaches the launcher's flash area.
+What frank-kickstart can install and launch. The rh1tech firmware was checked
+against the repositories on 23 December 2026, the other authors' against their
+releases of 16 November 2026. The launcher runs on the RP2350 boards of
+frank-sdk with HDMI, 16 MB of flash and 8 MB of PSRAM: **M1 M2 Z0 NA NB FZ FN
+OP AF OL PB**. RP2040 and RISC-V images are refused, and so is any image that
+reaches the launcher's flash area.
 
 Flash layout (16 MB): the user image starts at `0x10000000`. The launcher owns
 `0x10FBF000`–`0x10FFFFFF`: a 4 KB ZERO_BLOCK at `0x10FBF000`, which holds the
@@ -26,39 +28,50 @@ clock).
 |---|---|---|---|---|---|
 | frank-386 (v1.08) | M1 M2 | M1 `frank-386_m1_1_08.uf2`; M2 `frank-386_m2_1_08.uf2` | none | Supported | SD entry `386`. Needs 8 MB PSRAM. `frank-386_z2_1_08.uf2` is built for the Waveshare RP2350-PiZero, the same board as Z0, so it is a Z0 candidate; the token rules ignore `z2` and it is untested with the launcher |
 | frank-amiga | – | no release | – | Out of scope | FRANK Core 2 (dual RP2350) only. For M1/M2/Z0 see drewpo28/pico-amiga below |
-| frank-apple (release_1_04) | M1 M2 | M1/M2 `frank_apple_<m1\|m2>_hdmi_i2s_rp2350_1_04.uf2` (+3 each) | none | Supported | SD entry `apple`. The `_rp2040_` builds are refused |
-| frank-blood (v1.01) | M2 | M2 `m2_frank-blood_1_01.uf2` | none | Supported | SD entry `blood` |
-| frank-c64 (v1.07) | M1 M2 Z0 | `frank-c64_<m1\|m2\|z0>_rp2350_hdmi_i2s_378mhz_1_07.uf2` (+9 each) | none | Supported | SD entry `c64`. No HDMI audio: on Z0 fit an I2S DAC or use `hdmi_pwm`. The `_rp2040_` builds are refused |
-| frank-castle (v1.00) | M2 | M2 `m2p2_frank-castle_1_00.uf2` | none (13.3 MB image, ends below `0x10FBF000`) | Supported | SD entry `castle` |
+| frank-apple (v2.03) | M1 M2 Z0 NA NB FZ FN AF OL | `frank_apple_<board>_hdmi_504_2_03.uf2` | none | Supported | SD entry `apple` |
+| frank-blood (v1.06) | M1 M2 Z0 NA NB FZ FN AF OL | `<board>_frank-blood_hdmi_504_1_06.uf2` | none | Supported | SD entry `blood` |
+| frank-c64 (v2.03) | M1 M2 Z0 NA NB FZ FN AF OL | `frank-c64_<board>_hdmi_504_2_03.uf2` | none (cartridges from `0x100000`) | Supported | SD entry `c64` |
+| frank-castle (v2.00) | M2 NA NB FZ FN OP AF OL PB | `<board>_frank-castle_2_00.uf2` | none (14 MB image, ends below `0x10FBF000`) | Supported | SD entry `castle` |
 | frank-cabal | – | no release | – | Out of scope | ScummVM work in progress; frank-quest is the released ScummVM port |
-| frank-cpc (v1.00) | M1 M2 Z0 | `<m1p2\|m2p2\|z0p2>_frank-cpc_1_00_hdmi-pio-audio.uf2` (+2 M1, +2 M2, +1 Z0) | none | Supported | SD entry `cpc`. No HSTX build; `hdmi-pio-audio` carries sound over HDMI (Z0 has no DAC) |
+| frank-cpc (v2.01) | M1 M2 Z0 NA NB FZ FN AF OL | `<board>_frank-cpc_hdmi_504_2_01.uf2` | none | Supported | SD entry `cpc` |
 | frank-digger (v1.01) | M1 M2 | M1 `frank-digger_m1_1_01.uf2`; M2 `frank-digger_m2_1_01.uf2` | conditional: high scores at `PICO_FLASH_SIZE_BYTES - 4K` | Supported | The release is built with a 4 MB flash size, so scores land at `0x3FF000`, well below the launcher. A 16 MB build would erase `0xFFF000` (launcher code) |
 | frank-dino (v1.00) | own board | `frank-dino-1.00.uf2` | – | Out of scope | dino_z80 board (real Z80), not M1/M2/Z0 |
 | frank-doom (release_1_12) | M1 M2 | archived | – | Out of scope | Archived; superseded by frank-idtech1 |
-| frank-duke3d (v1.06) | M1 M2 | `frank-duke3d_<m1\|m2>_378_133_1_06.uf2` (+1 each, 504 MHz) | none | Supported | SD entry `duke3d` |
+| frank-duke3d (v2.06) | M1 M2 Z0 NA NB FZ FN AF OL | `<board>_frank-duke3d_hdmi_504_2_06.uf2` | none | Supported | SD entry `duke3d` |
 | frank-ecat (v1.00) | M2 | M2 `m2p2_frank-ecat-<machine>_1_00.uf2`, 11 machines | none (its own data hole at `0x10F00000`, below the launcher) | Supported | SD entries `ecat-agat`, `ecat-bk`, `ecat-dvk`, `ecat-e85`, `ecat-irisha`, `ecat-orion`, `ecat-poisk`, `ecat-pravetz`, `ecat-rk86`, `ecat-uknc`, `ecat-unior`. Software from `frank-ecat-sdcard_1_00.zip` goes in `/ecat/` |
-| frank-fodder (v1.00) | M1 M2 | `<m1p2\|m2p2>_frank-fodder_1_00.uf2` | none | Supported | SD entry `fodder` |
+| frank-fodder (v2.00) | M1 M2 Z0 NA NB FZ FN OP AF OL | `<board>_frank-fodder_2_00.uf2` | none | Supported | SD entry `fodder` |
 | frank-gamepad (v1.02) | M2 | `frank-gamepad.uf2` (no board token; the README says M2 only) | none | Supported | SD entry `gamepad` |
 | frank-genesis (v1.02) | M1 M2 | `frank-genesis_<m1\|m2>_378_133_1_02.uf2` (+1 each, 504 MHz) | none | Supported | SD entry `genesis` |
 | frank-heretic (release_1_03) | M1 M2 | archived | – | Out of scope | Archived; superseded by frank-idtech1 |
-| frank-idtech1 (v1.01) | M1 M2 Z0 | `frank-idtech1_<m1\|m2\|z0>_1_01.uf2` | none | Supported | SD entry `idtech1` (DOOM, Heretic, Hexen, Strife). On Z0 the keyboard goes on the PIO-USB socket |
+| frank-idtech1 (v3.01) | M1 M2 Z0 NA NB FZ FN OP AF OL PB | `<board>_frank-idtech1_3_01.uf2` | none | Supported | SD entry `idtech1` (DOOM, Heretic, Hexen, Strife) |
 | frank-linux | – | no release | – | Out of scope | FRANK Core 2 only |
-| frank-manul (v1.00) | M2 | M2 `frank-manul_m2_1_00.uf2` | **yes**: settings in `0xFF0000`–`0xFFFFFF` | Unsupported | See the fixes below |
-| frank-micro (v1.00) | M1 M2 Z0 | `<m1p2\|m2p2\|z0p2>_frank-micro_1_00_hdmi-pio-audio.uf2` (+2 M1, +2 M2, +1 Z0) | none | Supported | SD entry `micro`. `hdmi-pio-audio` is the README's default build |
-| frank-msx (v0.01) | M1 M2 Z0 | M1 `frank-msx_m1-hdmi-pio_0_01.uf2`; M2 `frank-msx_m2-hdmi-hstx_0_01.uf2`; Z0 `frank-msx_z0-hdmi-pio_0_01.uf2` (+1 M1, +3 M2) | none | Supported | SD entry `msx`. HSTX is the release's default M2 build (HDMI audio). The unreleased 0.02 writes cartridges to flash `0x100000`–`0x380000`, still below the launcher |
+| frank-manul (after v1.00) | M2 | `frank-manul_m2_X_YY.uf2` | none after 1.00: started from here, its storage is `0xFAF000`-`0xFBEFFF`. **1.00 writes over the launcher** | Supported | No SD entry |
+| frank-micro (v2.01) | M1 M2 Z0 NA NB FZ FN AF OL | `<board>_frank-micro_hdmi_504_2_01.uf2` | none | Supported | SD entry `micro` |
+| frank-msx (v1.00) | M1 M2 Z0 NA NB FZ FN AF OL | `frank_msx_<board>_dvi_504_1_00.uf2` | none (cartridges in `0x100000`-`0x380000`) | Supported | SD entry `msx` |
 | frank-nes (v1.12) | M1 M2 Z0 | M1 `m1p2_frank-nes_1_12_hdmi_vga.uf2`; M2 `m2p2_frank-nes_1_12_hdmi_hstx.uf2`; Z0 `z0p2_frank-nes_1_12_hdmi_vga.uf2` (+1 M1, +3 M2) | none | Supported | SD entry `nes`. HSTX on M2 carries HDMI audio |
 | frank-netcard (v1.01) | – | `frank-netcard_1_01.bin` | – | Out of scope | ESP8266 firmware |
 | frank-os (v1.04) | M2 | M2 `frankos_m2_1_04_hdmi.uf2` (+1 VGA) | **yes**: a rival launcher with its own layout in the top 1 MB | Unsupported | See the fixes below |
-| frank-prince (release_1_04) | M1 M2 | `frank-prince_<m1\|m2>_378_133_1_04.uf2` (+2 each) | none | Supported | SD entry `prince` |
-| frank-quake2 (v1.04) | M2 Z0 | `<m2p2\|z0p2>_frank-quake2_hdmi_1_04.uf2` (+1 each, I2S) | **yes**: asset image from `0x1C0000` to the end of flash | Unsupported | See the fixes below |
+| frank-prince (v2.00) | M1 M2 Z0 NA NB FZ FN OP AF OL | `<board>_frank-prince_2_00.uf2` | none | Supported | SD entry `prince` |
+| frank-quake2 (v2.00) | M1 M2 Z0 NA NB FZ FN OP AF OL PB | `<board>_frank-quake2_2_00.uf2` | none since 2.00: the asset image ends at `0xFBF000`. **1.04 and older write over the launcher** | Supported | SD entry `quake2` |
 | frank-quest (v1.00) | M1 M2 | `<m1p2\|m2p2>_frank-quest_1_00.uf2` | none | Supported | SD entry `quest` |
 | frank-snes (v1.11) | M1 M2 | `frank-snes_<m1\|m2>_1_11.uf2` | none | Supported | SD entry `snes` |
-| frank-test (v1.09) | (all RP2350) | `frank-test_1_09_rp2350a.uf2`, `frank-test_1_09_rp2350b.uf2` | **yes**: settings in the last sector of the chip | Unsupported | See the fixes below |
-| frank-video (v1.00) | M1 M2 | M1 `m1p2_hdmi_pio_frank-video_1_00.uf2`; M2 `m2p2_hdmi_hstx_frank-video_1_00.uf2` (+1 PIO) | none | Supported | SD entry `video`. HSTX on M2 carries sound over HDMI; `hdmi_pio` uses the I2S DAC |
-| frank-war1 (v1.02) | M2 | M2 `m2_frank-war1_1_02.uf2` | none | Supported | SD entry `war1` |
-| frank-war2 (v1.00, private, no GitHub release) | M2 | M2 `release/m2_frank-war2_1_00.uf2` (PSX edition), `build/m2-hid/frank-war2-pc.uf2` (PC edition) | none | Supported | SD entries `war2`, `war2pc`; data in `/war2` (`disc/` from the PSX disc, `dos/` from the PC CD, `music/`) |
+| frank-test (after v1.13) | (all RP2350) | `frank-test_X_YY_rp2350a.uf2`, `..._rp2350b.uf2` | none after 1.13: started from here, its settings go to `0xFBE000`. **1.13 and older write over the launcher** | Supported | No SD entry |
+| frank-video (v2.00) | M1 M2 Z0 NA NB FZ FN OP AF OL PB | `<board>_frank-video_2_00.uf2` | none | Supported | SD entry `video` |
+| frank-war1 (v2.00) | M1 M2 Z0 NA NB FZ FN OP AF OL | `<board>_frank-war1_2_00.uf2` | none | Supported | SD entry `war1` |
+| frank-war2 (v2.00) | M1 M2 Z0 NA NB FZ FN OP AF OL | `<board>_frank-war2_2_00.uf2`, `<board>_frank-war2-pc_2_00.uf2` | none | Supported | SD entries `war2` (PSX), `war2pc` (PC) |
 | frank-wolf3d (v1.01) | M1 M2 | `frank-wolf3d_<m1\|m2>_1_01.uf2` (+1 each, 504 MHz) | none | Supported | SD entry `wolf3d` |
 | frank-xt8086 (v1.00) | own board | `frank-xt8086-1.00.uf2` | – | Out of scope | xt8086 beta board (real 8086) |
+| frank-neogeo (after v1.00) | M1 M2 NA NB FZ FN AF OL | `<board>_frank-neogeo_X_YY.uf2` | none since the `__frank_flash_reserve` in its CMakeLists.txt: games end at `0xFB0000`. **1.00 writes over the launcher** with a big game | Supported | SD entry `neogeo` |
+| frank-mac (v1.10) | M1 M2 NA NB FZ FN OP AF OL | `<board>_frank-mac_1_10.uf2` | none | Supported | SD entry `mac` |
+| frank-dk1 (v2.00) | M2 NA NB FZ FN OL | `<board>_frank-dk1_2_00.uf2` | none (its cache ends at `0xFBF000`) | Supported | SD entry `dk1` |
+| frank-redalert (v1.10) | M2 NA NB FZ FN AF OL | `<board>_frank-redalert_504_1_10.uf2` | none (its cache ends at `0xFBF000`) | Supported | SD entry `redalert` |
+| frank-diablo (v1.07) | M2 Z0 NA NB FZ FN OL | `<board>_frank-diablo_504_1_07.uf2` | none (its cache ends at `0xFBF000`) | Supported | SD entry `diablo` |
+| frank-xcom (0.02) | M2 | `<board>_frank-xcom_0_02.uf2` | none (its cache ends at `0xFBF000`) | Supported | SD entry `xcom` |
+| frank-build (v1.00) | M1 M2 NA NB FZ FN OP AF OL PB | `<board>_frank-build_hdmi_1_00.uf2` | none | Supported | SD entry `build` |
+| frank-carma (v1.05) | M1 M2 Z0 NA NB FZ FN AF OL | `<board>_frank-carma_hdmi_504_1_05.uf2` | none | Supported | SD entry `carma` |
+| frank-redneck (v1.03) | M1 M2 Z0 NA NB FZ FN AF OL | `<board>_frank-redneck_hdmi_504_1_03.uf2` | none | Supported | SD entry `redneck` |
+| frank-shadowwarrior (v1.04) | M1 M2 Z0 NA NB FZ FN AF OL | `<board>_frank-shadowwarrior_hdmi_504_1_04.uf2` | none | Supported | SD entry `shadowwarrior` |
+| frank-emu80 (v1.00) | M1 M2 Z0 NA NB FZ FN OP AF OL PB | `<board>_frank-emu80-<family>_1_00.uf2`, 12 families | none (its hot code from `0x3C0000`) | Supported | SD entries `emu80-<family>` |
 | murmulator-os2 (fork) | – | no release in the fork | – | Out of scope | Fork of DnCraptor's OS, which is its own launcher (see the incompatible list) |
 | SpeccyP (fork) | – | no release in the fork | – | (see below) | The catalogue uses upstream billgilbert7000/SpeccyP |
 
@@ -110,32 +123,24 @@ launcher. The `-16MB` builds run the bank up to 16 MB and overwrite the
 launcher at `0x10FBF000`+ the first time the bank is written; do not use them
 with frank-kickstart.
 
-## Unsupported: fixes needed
+## Firmware that writes flash
 
-None of these four has a catalogue entry. Each one destroys the launcher the
-first time it writes its data, and the board then has to be reflashed over
-BOOTSEL.
+A firmware that keeps something in the flash stays below `0xFBF000`. On
+frank-sdk that is one line, and a limit on a 64 KB boundary suits block erases:
 
-- **frank-test**, `core/settings.c:48-58`. `settings_offset()` returns
-  `capacity - FLASH_SECTOR_SIZE` (`0xFFF000` on 16 MB), which is launcher
-  code. `settings_save()` erases it (`core/settings.c:119`, `:147`).
-  **Fix:** keep the settings below the launcher area: return
-  `capacity - (260u << 10) - FLASH_SECTOR_SIZE` (`0xFBE000`), or check for
-  the launcher's ZERO_BLOCK (`0x10FBF000`, word 1023 = `0x3836D91A`) and step
-  under it only when it is there.
-- **frank-manul** (local clone `frank-lynx`), `src/flash.c:16-17`.
-  `FLASH_TARGET_OFFSET` is `16 MB - 64 KB`, so its 16 storage sectors sit in
-  `0xFF0000`–`0xFFFFFF`, inside the launcher.
-  **Fix:** `#define FLASH_TARGET_OFFSET (16 * 1024 * 1024 - (260 * 1024) - FLASH_STORAGE_SIZE)`
-  (`0xFAF000`–`0xFBEFFF`).
-- **frank-quake2**, `src/rp2350/q2_assets_flash.c:41` and `:189`. The model
-  and skin image is written from `Q2_ASSETS_OFFSET` (`0x1C0000`) to
-  `flash_size()`, the end of the chip.
-  **Fix:** cap the end at the launcher, e.g.
-  `assets_size = MIN(flash, 0xFBF000u) - Q2_ASSETS_OFFSET;` (about 14 MB is
-  still left for the image). The SD entry `quake2` (`quake2.xml`, `quake2.bmp`,
-  data in `/quake2/baseq2/`) is in `sdcard/kickstart/` already; it shows in the
-  launcher once a fixed `quake2.uf2` is copied next to it.
+```cmake
+add_link_options(-Wl,--defsym=__frank_flash_reserve=0xFB0000)
+```
+
+One that must keep an old address when it is flashed by itself can ask whether
+the launcher is there: `*(uint32_t *)0x10FBFFFC == 0x3836D91A` (frank-test and
+frank-manul do).
+
+A frank-sdk firmware may restart itself (new clocks, a game copied into the
+flash): the launcher lets it go on, with its SRAM as it left it.
+
+## Unsupported
+
 - **frank-os** (local clone `rhea`). It is a launcher too: its system table is
   at `0x10FFF000` (`rhea/src/sys_table.h:39`), its own ZERO_BLOCK is at
   `0xEFF000` (`rhea/src/app.c:158-159`), and the OS and its apps live in the

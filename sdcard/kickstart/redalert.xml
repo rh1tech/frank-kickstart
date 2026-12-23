@@ -1,0 +1,9 @@
+<firmware>
+  <title>Red Alert</title>
+  <version>1.10</version>
+  <author>Mikhail Matveev; Electronic Arts</author>
+  <website>https://github.com/rh1tech/frank-redalert</website>
+  <description>Command and Conquer: Red Alert from the released source. Needs your own MIX files in /CnCRA.</description>
+  <controls>USB or PS/2 keyboard and mouse. F12: settings.</controls>
+  <boards>m2 na nb fz fn af ol</boards>
+</firmware>

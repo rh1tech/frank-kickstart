@@ -1,9 +1,9 @@
 <firmware>
   <title>Prince of Persia</title>
-  <version>1.04</version>
+  <version>2.00</version>
   <author>Mikhail Matveev; SDLPoP</author>
   <website>https://github.com/rh1tech/frank-prince</website>
   <description>Prince of Persia, Jordan Mechner's 1989 platformer, on SDLPoP with MIDI music. Sixty minutes to beat Jaffar and save the princess.</description>
   <controls>PS/2 or USB keyboard: arrows, Shift: walk/take, Space: time left, Esc: pause.</controls>
-  <boards>m1 m2</boards>
+  <boards>m1 m2 z0 na nb fz fn op af ol</boards>
 </firmware>

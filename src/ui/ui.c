@@ -27,9 +27,8 @@
 #include "ui.h"
 #include "video.h"
 
-#ifndef FK_VERSION_MAJOR
-#define FK_VERSION_MAJOR 2
-#define FK_VERSION_MINOR 0
+#ifndef FRANK_VERSION
+#define FRANK_VERSION "3.00"
 #endif
 #ifndef BOARD_NAME
 #define BOARD_NAME "M2"
@@ -160,7 +159,7 @@ static void draw_page_bg(void) {
     gfx_fill(0, 0, GFX_W, HEADER_H, C_BAR);
     gfx_hline(0, HEADER_H - 1, GFX_W, C_DIVIDER);
     /* flat: every anti-aliasing ramp starts from this colour, and a dark
-     * gradient only bands on 15-bit (HSTX) and 104-level (PIO) output */
+     * gradient only bands on the PIO boards' 52-level output */
     gfx_fill(0, HEADER_H, GFX_W, FOOTER_Y - HEADER_H, C_BG);
     gfx_fill(0, FOOTER_Y, GFX_W, GFX_H - FOOTER_Y, C_BAR);
     gfx_hline(0, FOOTER_Y, GFX_W, C_DIVIDER);
@@ -235,7 +234,7 @@ static void draw_header(void) {
     text_level_max(9);
     text_draw(&font_bold, x + 6, 32, "KICKSTART", RAMP_CHROME);
     char right[48];
-    snprintf(right, sizeof right, "Board %s  \xC2\xB7  v%d.%02d", BOARD_NAME, FK_VERSION_MAJOR, FK_VERSION_MINOR);
+    snprintf(right, sizeof right, "Board %s  \xC2\xB7  v%s", BOARD_NAME, FRANK_VERSION);
     text_draw(&font_small, GFX_W - 28 - text_width(&font_small, right, -1), 31, right, RAMP_CHROME);
     text_level_max(15);
 }
@@ -257,8 +256,10 @@ static void draw_footer(int sel, bool confirm) {
     text_level_max(9);
     x = text_draw(&font_small, x, y + 17, "Browse", RAMP_CHROME) + 24;
     if (music_available()) {
+        char label[24];
+        snprintf(label, sizeof label, "Music: %s", music_out_name(music_out()));
         x += keycap(x, y, "M", false) + 10;
-        text_draw(&font_small, x, y + 17, music_is_on() ? "Mute" : "Music", RAMP_CHROME);
+        text_draw(&font_small, x, y + 17, label, RAMP_CHROME);
     }
     text_level_max(15);
 
@@ -394,10 +395,11 @@ static void draw_info(int sel) {
     default: break;
     }
     if (e->boards) {
-        static const char *names[3] = {"M1", "M2", "Z0"};
-        for (int b = 0; b < 3; b++)
-            if (e->boards & (1 << b))
-                x += pill(x, y, names[b], (1 << b) == cat_board_bit() ? RAMP_GREEN : RAMP_MUTED) + 6;
+        const int most = 8;     /* what fits: this board, then the others in order */
+        int n = 0;
+        for (int b = 0; b < BOARD_COUNT; b++)
+            if (e->boards & (1 << b) && ((1 << b) == cat_board_bit() || n < most - 1) && ++n)
+                x += pill(x, y, board_names[b], (1 << b) == cat_board_bit() ? RAMP_GREEN : RAMP_MUTED) + 6;
         if (cat_wrong_board(sel)) {
             snprintf(buf, sizeof buf, "NOT FOR %s", BOARD_NAME);
             x += pill(x, y, buf, RAMP_ACCENT) + 6;
@@ -582,7 +584,7 @@ void ui_message(const char *title, const char *line1, const char *line2) {
         gfx_target(NULL);
         draw_page_bg();
         draw_header();
-        text_draw_center(&font_title, GFX_W / 2, 230, title, RAMP_TEXT);
+        text_draw_center(&font_bold, GFX_W / 2, 230, title, RAMP_TEXT);     /* the title font is in it */
         if (line1) text_draw_center(&font_body, GFX_W / 2, 270, line1, RAMP_MUTED);
         if (line2) text_draw_center(&font_body, GFX_W / 2, 294, line2, RAMP_MUTED);
         fade_in_all();

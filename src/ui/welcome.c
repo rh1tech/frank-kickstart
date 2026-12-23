@@ -30,9 +30,8 @@
 #include "video.h"
 #include "board_art.h"
 
-#ifndef FK_VERSION_MAJOR
-#define FK_VERSION_MAJOR 2
-#define FK_VERSION_MINOR 0
+#ifndef FRANK_VERSION
+#define FRANK_VERSION "3.00"
 #endif
 
 #define HOR       300          /* the horizon row */
@@ -207,7 +206,7 @@ static void draw_static(void) {
         x = text_draw(&font_kick, x, 129, ch, P_ACCENT) + sp;
     }
     char ver[48];
-    snprintf(ver, sizeof ver, "v%d.%02d  \xC2\xB7  Mikhail Matveev", FK_VERSION_MAJOR, FK_VERSION_MINOR);
+    snprintf(ver, sizeof ver, "v%s  \xC2\xB7  Mikhail Matveev", FRANK_VERSION);
     text_draw(&font_small, 24, 26, ver, P_MUTED);
     const char *url = "github.com/rh1tech/frank-kickstart";
     text_draw(&font_small, GFX_W - 24 - text_width(&font_small, url, -1), 26, url, P_MUTED);

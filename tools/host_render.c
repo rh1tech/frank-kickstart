@@ -53,7 +53,7 @@ static void write_ppm(const char *name) {
 }
 
 /* --- the video and input the UI expects --- */
-void video_init(void) {}
+void video_init(bool hdmi) { (void)hdmi; }
 void video_start(void) {}
 void video_stop(void) {}
 void video_stage_palette(int first, int n, const uint32_t *rgb) {
@@ -67,19 +67,16 @@ void video_wait_vblank(void) {
     for (int i = 0; i < ndumps; i++)
         if (frame == dump_frames[i]) write_ppm(dump_names[i]);
 }
-uint32_t video_irq_max_us(void) { return 0; }
-bool video_set_audio_source(video_audio_source_t s) { (void)s; return false; }
 void video_set_frame_hook(void (*hook)(void)) { (void)hook; }
 /* as on M2 with music playing: the footer shows the M hint */
 bool music_available(void) { return true; }
-bool music_is_on(void) { return true; }
-uint32_t video_errors(void) { return 0; }
-const char *video_backend_name(void) { return "host"; }
+music_out_t music_out(void) { return MUSIC_HDMI; }
+const char *music_out_name(music_out_t o) { (void)o; return "HDMI"; }
 uint32_t video_quantize(uint32_t c) {
     uint32_t out = 0;
     for (int sh = 0; sh <= 16; sh += 8) {
         uint8_t v = (uint8_t)(c >> sh);
-        out |= (uint32_t)(pio_colours ? tmds_balanced_snap(v) : (v >> 3) * 255 / 31) << sh;
+        out |= (uint32_t)(pio_colours ? tmds_balanced_snap(v) : v) << sh;
     }
     return out;
 }

@@ -1,16 +1,18 @@
 #!/bin/bash
-# Copyright (c) 2025-2026 Mikhail Matveev <xtreme@rh1.tech>
 #
-# release.sh - Build all release variants of frank-kickstart
+# frank-kickstart — a UF2 firmware launcher for RP2350
 #
-# Creates firmware files for each board variant (M1, M2, Z0):
-#   - UF2 format for direct flashing
+# Copyright (c) 2026 Mikhail Matveev <xtreme@rh1.tech>
+# https://github.com/rh1tech/frank-kickstart
 #
-# Output format: frank-kickstart_<board>_<version>.uf2
+# Licensed under the GNU General Public License v3.0 or later.
+# See LICENSE for the full license text.
 #
-# Release configuration:
-#   - CPU: 252 MHz (640x480 HDMI, 25.2 MHz pixel clock)
-#   - PSRAM: 133 MHz (required)
+# The release images, one a board.
+#
+# Usage: ./release.sh [A.BB] [--publish]   (asks when the version is not given)
+# Output: release/<board>_frank-kickstart_A_BB.uf2
+
 
 set -e
 
@@ -24,6 +26,17 @@ YELLOW='\033[1;33m'
 CYAN='\033[0;36m'
 NC='\033[0m' # No Color
 
+# --publish: also tag vVERSION, push the tag and make a GitHub release (gh)
+PUBLISH=0
+ARGS=()
+for a in "$@"; do
+    case "$a" in
+        --publish) PUBLISH=1 ;;
+        *) ARGS+=("$a") ;;
+    esac
+done
+set -- ${ARGS[@]+"${ARGS[@]}"}
+
 # Version file
 VERSION_FILE="version.txt"
 
@@ -31,8 +44,8 @@ VERSION_FILE="version.txt"
 if [[ -f "$VERSION_FILE" ]]; then
     read -r LAST_MAJOR LAST_MINOR < "$VERSION_FILE"
 else
-    LAST_MAJOR=0
-    LAST_MINOR=1
+    LAST_MAJOR=1
+    LAST_MINOR=0
 fi
 
 # Calculate next version (for default suggestion)
@@ -43,19 +56,20 @@ if [[ $NEXT_MINOR -ge 100 ]]; then
     NEXT_MINOR=0
 fi
 
+# Version input: from command line arg or interactive prompt
 echo ""
 echo -e "${CYAN}┌─────────────────────────────────────────────────────────────────┐${NC}"
-echo -e "${CYAN}│                frank-kickstart Release Builder                  │${NC}"
+echo -e "${CYAN}│                    frank-kickstart Release Builder              │${NC}"
 echo -e "${CYAN}└─────────────────────────────────────────────────────────────────┘${NC}"
 echo ""
 echo -e "Last version: ${YELLOW}${LAST_MAJOR}.$(printf '%02d' $LAST_MINOR)${NC}"
 echo ""
 
-# Accept version from command line or prompt interactively
+DEFAULT_VERSION="${NEXT_MAJOR}.$(printf '%02d' $NEXT_MINOR)"
 if [[ -n "$1" ]]; then
     INPUT_VERSION="$1"
+    echo -e "Version from command line: ${GREEN}${INPUT_VERSION}${NC}"
 else
-    DEFAULT_VERSION="${NEXT_MAJOR}.$(printf '%02d' $NEXT_MINOR)"
     read -p "Enter version [default: $DEFAULT_VERSION]: " INPUT_VERSION
     INPUT_VERSION=${INPUT_VERSION:-$DEFAULT_VERSION}
 fi
@@ -73,8 +87,8 @@ MINOR=$((10#$MINOR))
 MAJOR=$((10#$MAJOR))
 
 # Validate
-if [[ $MAJOR -lt 0 ]]; then
-    echo -e "${RED}Error: Major version must be >= 0${NC}"
+if [[ $MAJOR -lt 1 ]]; then
+    echo -e "${RED}Error: Major version must be >= 1${NC}"
     exit 1
 fi
 if [[ $MINOR -lt 0 || $MINOR -ge 100 ]]; then
@@ -94,81 +108,79 @@ echo "$MAJOR $MINOR" > "$VERSION_FILE"
 RELEASE_DIR="$SCRIPT_DIR/release"
 mkdir -p "$RELEASE_DIR"
 
-# Configuration
-BOARDS=("M1" "M2" "Z0")
-TOTAL_BUILDS=${#BOARDS[@]}
+# One image a board. The UKTailwind (TW) is left out: frank-sdk marks it unstable.
+CONFIGS=()
+for b in ${BOARDS:-M1 M2 NA NB FZ FN Z0 OP AF OL PB}; do CONFIGS+=("$b hdmi"); done
+
+BUILD=build/release
 BUILD_COUNT=0
+SUCCEEDED=()
+FAILED=0
+TOTAL_BUILDS=${#CONFIGS[@]}
 
 echo ""
 echo -e "${YELLOW}Building $TOTAL_BUILDS firmware variants...${NC}"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
-# Function to build a single variant
-build_variant() {
-    local BOARD=$1
-
+for config in "${CONFIGS[@]}"; do
+    read -r BOARD OUT BACKEND <<< "$config"
     BUILD_COUNT=$((BUILD_COUNT + 1))
-
-    local BOARD_LC=$(echo "$BOARD" | tr '[:upper:]' '[:lower:]')
-    local OUTPUT_NAME="frank-kickstart_${BOARD_LC}_${VERSION}.uf2"
+    EXTRA=()
+    [[ -n "$BACKEND" ]] && EXTRA=(-DFRANK_VGA_BACKEND="$BACKEND")
 
     echo ""
-    echo -e "${CYAN}[$BUILD_COUNT/$TOTAL_BUILDS] Building: $OUTPUT_NAME${NC}"
-    echo -e "  Board: $BOARD"
+    echo -e "${CYAN}[$BUILD_COUNT/$TOTAL_BUILDS] $BOARD $OUT $BACKEND${NC}"
 
-    # Clean and create build directory
-    rm -rf build
-    mkdir build
-    cd build
-
-    # Build cmake arguments
-    local CMAKE_ARGS="-DBOARD_VARIANT=$BOARD"
-
-    # Configure with CMake
-    if cmake $CMAKE_ARGS .. > /dev/null 2>&1; then
-        # Build
-        if make -j8 frank-kickstart > /dev/null 2>&1; then
-            local SRC_FILE="$SCRIPT_DIR/build/frank-kickstart.uf2"
-
-            if [[ -f "$SRC_FILE" ]]; then
-                cp "$SRC_FILE" "$RELEASE_DIR/$OUTPUT_NAME"
-                echo -e "  ${GREEN}✓ Success${NC} → release/$OUTPUT_NAME"
-            else
-                echo -e "  ${RED}✗ Output file not found${NC}"
-            fi
-        else
-            echo -e "  ${RED}✗ Build failed${NC}"
-            make -j8 frank-kickstart 2>&1 | tail -20
-        fi
+    rm -rf "$BUILD"
+    if cmake -S . -B "$BUILD" -G Ninja -DFRANK_BOARD="$BOARD" -DFRANK_VIDEO_OUT="$OUT" \
+            "${EXTRA[@]}" > /dev/null 2>&1 && cmake --build "$BUILD" -j8 > /dev/null 2>&1 &&
+            python3 tools/check_ram.py "$BUILD"/*_frank-kickstart.elf; then
+        UF2=$(ls "$BUILD"/*_frank-kickstart.uf2 | head -1)
+        NAME=$(basename "$UF2" .uf2)
+        OUTPUT_NAME="${NAME}_${VERSION}.uf2"
+        cp "$UF2" "$RELEASE_DIR/$OUTPUT_NAME"
+        SUCCEEDED+=("$OUTPUT_NAME")
+        echo -e "  ${GREEN}✓ Success${NC} → release/$OUTPUT_NAME"
     else
-        echo -e "  ${RED}✗ CMake failed${NC}"
-        cmake $CMAKE_ARGS .. 2>&1 | tail -20
+        echo -e "  ${RED}✗ Build failed${NC}"
+        FAILED=$((FAILED + 1))
     fi
-
-    cd "$SCRIPT_DIR"
-}
-
-# ============================================================================
-# RP2350 UF2 builds
-# ============================================================================
-echo ""
-echo -e "${CYAN}=== Building RP2350 UF2 firmware ===${NC}"
-
-for BOARD in "${BOARDS[@]}"; do
-    build_variant "$BOARD"
 done
 
-# ============================================================================
 # Clean up
-# ============================================================================
-rm -rf build
+rm -rf "$BUILD"
 
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+if [[ $FAILED -gt 0 ]]; then echo -e "${RED}$FAILED variant(s) failed${NC}"; exit 1; fi
 echo -e "${GREEN}Release build complete!${NC}"
 echo ""
 echo "Release files in: $RELEASE_DIR/"
 echo ""
-ls -la "$RELEASE_DIR"/frank-kickstart_*_${VERSION}.uf2 2>/dev/null | awk '{print "  " $9 " (" $5 " bytes)"}'
+ls -la "$RELEASE_DIR"/*_frank-kickstart*_${VERSION}.uf2 2>/dev/null | awk '{print "  " $9 " (" $5 " bytes)"}'
 echo ""
 echo -e "Version: ${CYAN}${MAJOR}.$(printf '%02d' $MINOR)${NC}"
+
+if [[ $PUBLISH -eq 1 ]]; then
+    VDOT="${MAJOR}.$(printf '%02d' $MINOR)"
+    TAG="v${VDOT}"
+    NOTES="$RELEASE_DIR/notes_${VERSION}.md"
+    cat > "$NOTES" <<NOTES_EOF
+A UF2 firmware launcher for the FRANK boards and their relatives (RP2350, 16 MB flash, 8 MB PSRAM, HDMI).
+
+**Install**
+
+1. Pick the image of your board (the first letters of its name; the README lists them).
+   Hold BOOTSEL, plug the board in, and copy it to the RP2350 drive (or
+   \`picotool load -f FILE.uf2\`).
+2. Copy \`sdcard/kickstart\` from the repository to the SD card (FAT32 or exFAT), and the
+   firmware you want beside it, or into \`/uf2/<board>\` (docs/FIRMWARE.md).
+3. Start the board and choose.
+NOTES_EOF
+    git add "$VERSION_FILE"
+    git commit -m "Release ${VDOT}" -- "$VERSION_FILE" || true
+    git tag -a "$TAG" -m "frank-kickstart ${VDOT}"
+    git push origin HEAD "$TAG"
+    gh release create "$TAG" "${SUCCEEDED[@]/#/$RELEASE_DIR/}" --title "frank-kickstart ${VDOT}" --notes-file "$NOTES"
+    echo -e "${GREEN}Published ${TAG}${NC}"
+fi

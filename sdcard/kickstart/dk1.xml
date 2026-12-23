@@ -1,0 +1,9 @@
+<firmware>
+  <title>Dungeon Keeper</title>
+  <version>2.00</version>
+  <author>Mikhail Matveev; KeeperFX</author>
+  <website>https://github.com/rh1tech/frank-dk1</website>
+  <description>The 1997 dungeon game on KeeperFX. Needs a KeeperFX installation with your CD's files in /keeper.</description>
+  <controls>USB or PS/2 keyboard and mouse. F12: settings.</controls>
+  <boards>m2 na nb fz fn ol</boards>
+</firmware>

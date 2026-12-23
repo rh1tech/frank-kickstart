@@ -1,0 +1,9 @@
+<firmware>
+  <title>X-COM</title>
+  <version>0.02</version>
+  <author>Mikhail Matveev; OpenXcom</author>
+  <website>https://github.com/rh1tech/frank-xcom</website>
+  <description>UFO: Enemy Unknown and Terror from the Deep on OpenXcom. Needs the data of the games in /xcom.</description>
+  <controls>USB or PS/2 keyboard and mouse. F12: settings.</controls>
+  <boards>m2</boards>
+</firmware>

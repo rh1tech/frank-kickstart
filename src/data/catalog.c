@@ -13,6 +13,13 @@
 #include "fsio.h"
 #ifndef FK_HOST
 #include "pico/time.h"
+#include "frank/platform.h"
+#endif
+
+#ifdef FK_HOST
+#define IN_PSRAM
+#else
+#define IN_PSRAM __attribute__((section(".psram_bss.catalog")))
 #endif
 
 cat_entry_t *cat;
@@ -22,38 +29,18 @@ int cat_count;
 /* PSRAM                                                               */
 /* ------------------------------------------------------------------ */
 
-#define PSRAM_SIZE (8u * 1024 * 1024)
-
 #ifdef FK_HOST
-static uint8_t *psram_base;
-bool pmem_init(void) {
-    psram_base = calloc(1, PSRAM_SIZE);
-    return psram_base != NULL;
-}
+bool pmem_init(void) { return true; }
+void *pmem_alloc(uint32_t size) { return calloc(1, size); }
 #else
-#define psram_base ((uint8_t *)0x11000000)
-bool pmem_init(void) {
-    volatile uint8_t *p = psram_base;
-    volatile uint32_t *w = (volatile uint32_t *)psram_base;
-    p[0] = 0xA5; p[1] = 0x5A; p[2] = 0x42;
-    if (p[0] != 0xA5 || p[1] != 0x5A || p[2] != 0x42) return false;
-    /* the last word too: an 8 MB chip, not a smaller one aliasing */
-    w[PSRAM_SIZE / 4 - 1] = 0x12345678u;
-    w[0] = 0;
-    return w[PSRAM_SIZE / 4 - 1] == 0x12345678u && w[0] == 0;
-}
-#endif
-
-static uint32_t pmem_used;
-
+bool pmem_init(void) { return frank_psram_size() >= 8u * 1024 * 1024; }
+/* never given back */
 void *pmem_alloc(uint32_t size) {
-    size = (size + 15) & ~15u;
-    if (pmem_used + size > PSRAM_SIZE) return NULL;
-    void *p = psram_base + pmem_used;
-    pmem_used += size;
-    memset(p, 0, size);
+    void *p = frank_psram_malloc(size);
+    if (p) memset(p, 0, size);
     return p;
 }
+#endif
 
 /* A scratch buffer in PSRAM, reused (grown when asked for more). */
 void *pmem_scratch(uint32_t size) {
@@ -70,14 +57,12 @@ void *pmem_scratch(uint32_t size) {
 /* Boards                                                              */
 /* ------------------------------------------------------------------ */
 
-uint8_t cat_board_bit(void) {
-#if defined(BOARD_M1)
-    return BOARD_BIT_M1;
-#elif defined(BOARD_Z0)
-    return BOARD_BIT_Z0;
-#else
-    return BOARD_BIT_M2;
-#endif
+const char board_names[BOARD_COUNT][3] = BOARD_NAMES;
+
+uint16_t cat_board_bit(void) {
+    for (int i = 0; i < BOARD_COUNT; i++)
+        if (!strcmp(board_names[i], BOARD_NAME)) return (uint16_t)(1u << i);
+    return 0;
 }
 
 bool cat_wrong_board(int i) {
@@ -87,8 +72,8 @@ bool cat_wrong_board(int i) {
 /* Board names in a release file name or a <boards> list: "frank-nes_m2p2_hstx",
  * "m1 m2 z0". Tokens are split on anything that is not a letter or digit;
  * m1/m1p2 (Pico 2 builds) count, m1p1 (RP2040) does not. */
-static uint8_t boards_in(const char *s) {
-    uint8_t b = 0;
+static uint16_t boards_in(const char *s) {
+    uint16_t b = 0;
     char tok[16];
     while (*s) {
         while (*s && !isalnum((unsigned char)*s)) s++;
@@ -99,11 +84,9 @@ static uint8_t boards_in(const char *s) {
         }
         tok[n] = 0;
         if (n < 2 || tok[0] == 0) continue;
-        uint8_t bit = 0;
-        if (!strncmp(tok, "m1", 2)) bit = BOARD_BIT_M1;
-        else if (!strncmp(tok, "m2", 2)) bit = BOARD_BIT_M2;
-        else if (!strncmp(tok, "z0", 2)) bit = BOARD_BIT_Z0;
-        if (bit && (tok[2] == 0 || !strcmp(tok + 2, "p2"))) b |= bit;
+        if (tok[2] && strcmp(tok + 2, "p2")) continue;
+        for (int i = 0; i < BOARD_COUNT; i++)
+            if (tok[0] == tolower((unsigned char)board_names[i][0]) && tok[1] == tolower((unsigned char)board_names[i][1])) b |= (uint16_t)(1u << i);
     }
     return b;
 }
@@ -308,9 +291,10 @@ int cat_scan(void) {
     cat_count = 0;
     meta_count = 0;
     if (!cat || !meta_names) return 0;
-    static const char *const board_dir[] = {"", "/uf2/m1", "/uf2/m2", "", "/uf2/z0"};
+    char board_dir[12] = "/uf2/" BOARD_NAME;
+    for (char *c = board_dir; *c; c++) *c = (char)tolower((unsigned char)*c);
     uint32_t sig = 2166136261u;
-    sig = list_dir(board_dir[cat_board_bit()], false, sig);
+    sig = list_dir(board_dir, false, sig);
     sig = list_dir("/uf2", false, sig);
     sig = list_dir(CAT_DIR, true, sig);
     sig = fnv(sig, &cat_count, 4);
@@ -462,7 +446,7 @@ static void make_shadow(art_t *a) {
     int sw = hw + 2 * R, sh = hh + 2 * R;
     a->sw = (uint16_t)sw;
     a->sh = (uint16_t)sh;
-    static uint16_t buf[2][ART_SHADOW_W * ART_SHADOW_H];
+    static uint16_t buf[2][ART_SHADOW_W * ART_SHADOW_H] IN_PSRAM;
     uint16_t *m = buf[0], *t = buf[1];
     memset(m, 0, sizeof buf[0]);
     for (int y = 0; y < hh; y++)

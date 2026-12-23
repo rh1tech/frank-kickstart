@@ -28,7 +28,7 @@ x = os.path.join(d, "apple.xml")                             # as if built for M
 s = re.sub(r"<boards>.*?</boards>", "", open(x).read()).replace("</firmware>", "<boards>m1</boards></firmware>")
 open(x, "w").write(s)
 PY
-cc -O1 -g -DFK_HOST -DBOARD_M2 -DBOARD_NAME='"M2"' -DFK_VERSION_MAJOR=2 -DFK_VERSION_MINOR=0 \
+cc -O1 -g -DFK_HOST -DBOARD_M2 -DBOARD_NAME='"M2"' -DFRANK_VERSION='"3.00"' \
     -Isrc -Isrc/video -Isrc/gfx -Isrc/ui -Isrc/data -Isrc/fonts -Isrc/audio \
     tools/host_render.c src/gfx/gfx.c src/gfx/palette.c src/fonts/fonts.c src/ui/ui.c src/ui/welcome.c \
     src/data/catalog.c src/data/fsio_host.c src/video/tmds_balanced.c -lm -o "$OUT/host_render"

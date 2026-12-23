@@ -1,0 +1,9 @@
+<firmware>
+  <title>Redneck Rampage</title>
+  <version>1.03</version>
+  <author>Mikhail Matveev</author>
+  <website>https://github.com/rh1tech/frank-redneck</website>
+  <description>The 1997 Build engine shooter. Needs the game in /redneck.</description>
+  <controls>USB or PS/2 keyboard and mouse. F12: settings.</controls>
+  <boards>m1 m2 z0 na nb fz fn af ol</boards>
+</firmware>

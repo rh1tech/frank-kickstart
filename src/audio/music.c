@@ -1,5 +1,5 @@
 /*
- * frank-kickstart - background music over HDMI (see music.h)
+ * frank-kickstart - background music (see music.h)
  *
  * Copyright (c) 2026 Mikhail Matveev <xtreme@rh1.tech>
  * https://rh1.tech
@@ -10,29 +10,31 @@
 #include "pico/stdlib.h"
 #include "hardware/sync.h"
 #include "ff.h"
+#include "frank/audio.h"
+#include "frank/video.h"
 #include "music.h"
 #include "video.h"
 
 #define BLOCK 1024                   /* IMA ADPCM block (stereo) */
 #define BLOCK_FRAMES 1017            /* 1 + (BLOCK - 8) / 8 * 8 */
 #define CBLOCKS 16                   /* compressed ring: 16 KB, 0.37 s */
-#define PCM_FRAMES 2048              /* decoded ring (a power of 2) */
 #define VOLUME 20000                 /* of 32768 */
 #define FADE_STEP 1                  /* per sample: 0.45 s to VOLUME */
 
 static FIL file;
 static bool open_;
 static uint32_t data_start, data_blocks, next_block;
+static music_out_t out_now;          /* the output that plays, or played last */
+static bool audio_up;
 
-/* core 0 writes cwr, core 1 cread; core 1 writes pwr, the IRQ (core 1) prd */
+/* core 0 writes cwr, core 1 crd */
 static uint8_t cring[CBLOCKS][BLOCK];
 static volatile uint32_t cwr, crd;
-static uint32_t pcm[PCM_FRAMES];
-static volatile uint32_t pwr, prd;
 static volatile int32_t vol, vol_target;
+static volatile bool core1_on, core1_in;
 
 /* in RAM, not const: core 1 decodes while the flash is written */
-static int16_t step_table[89] = {
+static int16_t __not_in_flash("music") step_table[89] = {
     7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45,
     50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230,
     253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963,
@@ -40,7 +42,7 @@ static int16_t step_table[89] = {
     3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487,
     12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767,
 };
-static int8_t index_table[16] = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
+static int8_t __not_in_flash("music") index_table[16] = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
 
 typedef struct {
     int pred, idx;
@@ -58,38 +60,43 @@ static inline int __not_in_flash_func(ima_step)(ima_t *c, int n) {
     return p;
 }
 
+/* a frame at the volume, which moves to its target */
+static inline uint32_t __not_in_flash_func(faded)(int l, int r) {
+    int v = vol;
+    if (v != vol_target) vol = v = v < vol_target ? v + FADE_STEP : v - FADE_STEP;
+    return (uint16_t)((l * v) >> 15) | (uint32_t)(uint16_t)((r * v) >> 15) << 16;
+}
+
 void __not_in_flash_func(music_core1)(void) {
-    while (crd != cwr && pwr - prd <= PCM_FRAMES - BLOCK_FRAMES) {
+    core1_in = true;
+    __dmb();
+    while (core1_on && crd != cwr && frank_audio_free() >= BLOCK_FRAMES) {
         const uint8_t *b = cring[crd % CBLOCKS];
         ima_t l = {(int16_t)(b[0] | b[1] << 8), b[2] > 88 ? 88 : b[2]};
         ima_t r = {(int16_t)(b[4] | b[5] << 8), b[6] > 88 ? 88 : b[6]};
-        uint32_t w = pwr;
-        pcm[w++ % PCM_FRAMES] = (uint16_t)l.pred | (uint32_t)(uint16_t)r.pred << 16;
+        uint32_t pcm[8];
+        pcm[0] = faded(l.pred, r.pred);
+        frank_audio_write(pcm, 1);
         for (const uint8_t *g = b + 8; g < b + BLOCK; g += 8) {
             /* 4 bytes left (8 samples, low nibble first), 4 bytes right */
             for (int k = 0; k < 8; k++) {
-                int ln = (g[k >> 1] >> ((k & 1) * 4)) & 15;
-                int rn = (g[4 + (k >> 1)] >> ((k & 1) * 4)) & 15;
-                int ls = ima_step(&l, ln), rs = ima_step(&r, rn);
-                pcm[(w + k) % PCM_FRAMES] = (uint16_t)ls | (uint32_t)(uint16_t)rs << 16;
+                const int ls = ima_step(&l, (g[k >> 1] >> ((k & 1) * 4)) & 15);
+                const int rs = ima_step(&r, (g[4 + (k >> 1)] >> ((k & 1) * 4)) & 15);
+                pcm[k] = faded(ls, rs);
             }
-            w += 8;
+            frank_audio_write(pcm, 8);
         }
         __dmb();
         crd = crd + 1;
-        pwr = w;
     }
+    core1_in = false;
 }
-
-/* The HDMI IRQ: one stereo frame (left | right << 16), silence when dry. */
-static uint32_t __not_in_flash_func(music_sample)(void) {
-    int v = vol;
-    if (v != vol_target) vol = v < vol_target ? v + FADE_STEP : v - FADE_STEP;
-    if (prd == pwr) return 0;
-    uint32_t f = pcm[prd % PCM_FRAMES];
-    prd = prd + 1;
-    int l = ((int16_t)f * v) >> 15, r = ((int16_t)(f >> 16) * v) >> 15;
-    return (uint16_t)l | (uint32_t)(uint16_t)r << 16;
+/* core 1 out of the ring and of frank_audio (it looks at core1_on a block at
+ * a time) */
+static void core1_stop(void) {
+    core1_on = false;
+    __dmb();
+    while (core1_in) tight_loop_contents();
 }
 
 /* Up to n blocks from the file into the ring (wrapping at the end). */
@@ -104,6 +111,7 @@ static void fill(uint32_t n) {
         if (f_read(&file, cring[slot], k * BLOCK, &br) != FR_OK || br != k * BLOCK) {
             printf("music: read failed\n");
             open_ = false;
+            video_set_frame_hook(NULL);
             f_close(&file);
             return;
         }
@@ -129,7 +137,7 @@ static uint32_t le32(const uint8_t *p) {
     return p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24;
 }
 
-bool music_start(const char *path, bool on) {
+bool music_start(const char *path, music_out_t out) {
     if (open_) return true;
     if (f_open(&file, path, FA_READ) != FR_OK) return false;
     uint8_t h[64];
@@ -155,19 +163,15 @@ bool music_start(const char *path, bool on) {
         pos += 8 + len + (len & 1);
     }
     if (!data_blocks) goto bad;
-    cwr = crd = pwr = prd = 0;
+    cwr = crd = 0;
     next_block = 0;
-    vol = 0;
-    vol_target = on ? VOLUME : 0;
+    vol = vol_target = 0;
     open_ = true;
     fill(CBLOCKS);
-    if (!open_ || !video_set_audio_source(music_sample)) {
-        if (open_) f_close(&file);
-        open_ = false;
-        return false;
-    }
+    if (!open_) return false;
     video_set_frame_hook(music_pump);
     printf("music: %s, %lu s\n", path, (unsigned long)(data_blocks * BLOCK_FRAMES / 44100));
+    music_set_out(out);
     return true;
 bad:
     printf("music: %s is not an IMA ADPCM 44.1 kHz stereo WAV\n", path);
@@ -179,20 +183,59 @@ bool music_available(void) {
     return open_;
 }
 
-void music_set_on(bool on) {
-    vol_target = on ? VOLUME : 0;
+static bool can(music_out_t o) {
+    if (o == MUSIC_HDMI) return frank_audio_available(FRANK_AUDIO_HDMI);
+    /* the board's own output, if AUTO would find one */
+    return o == MUSIC_OFF || frank_audio_available(FRANK_AUDIO_I2S) || frank_audio_available(FRANK_AUDIO_PWM);
 }
 
-bool music_is_on(void) {
-    return open_ && vol_target != 0;
+static void fade_out(void) {
+    vol_target = 0;
+    for (int i = 0; i < 40 && vol && core1_on; i++) video_wait_vblank();
+}
+
+/* The picture is plain DVI unless the sound goes over HDMI (frank_audio does
+ * it): every monitor shows that. */
+void music_set_out(music_out_t out) {
+    if (!open_ || !can(out)) out = MUSIC_OFF;
+    if (out == MUSIC_OFF || out != out_now) {
+        fade_out();
+        core1_stop();
+    }
+    if (out != MUSIC_OFF && (!audio_up || out != out_now)) {
+        const frank_audio_out_t to = out == MUSIC_HDMI ? FRANK_AUDIO_HDMI : FRANK_AUDIO_AUTO;
+        const int got = audio_up ? frank_audio_switch(to, 44100) : frank_audio_init(to, 44100);
+        audio_up = got >= 0;
+        printf("music: %s\n", audio_up ? frank_audio_name() : "no output");
+    }
+    out_now = out;
+    if (out == MUSIC_OFF || !audio_up) return;
+    vol = 0;
+    vol_target = VOLUME;
+    __dmb();
+    core1_on = true;
+}
+
+music_out_t music_out(void) { return core1_on ? out_now : MUSIC_OFF; }
+
+music_out_t music_next_out(void) {
+    const music_out_t now = music_out();
+    for (int i = 1; i < 3; i++) {
+        const music_out_t o = (music_out_t)((now + i) % 3);
+        if (can(o)) return o;
+    }
+    return MUSIC_OFF;
+}
+
+const char *music_out_name(music_out_t out) {
+    return out == MUSIC_HDMI ? "HDMI" : out == MUSIC_BOARD ? "Board" : "Off";
 }
 
 void music_stop(void) {
     if (!open_) return;
-    vol_target = 0;
-    for (int i = 0; i < 40 && vol; i++) video_wait_vblank();
+    fade_out();
+    core1_stop();
     video_set_frame_hook(NULL);
-    video_set_audio_source(NULL);
     open_ = false;
     f_close(&file);
 }

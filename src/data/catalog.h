@@ -15,15 +15,16 @@
 #include <stdint.h>
 
 #define CAT_DIR      "/kickstart"
-#define CAT_MAX      128
+#define CAT_MAX      256
 #define ART_MAX_W    240
 #define ART_MAX_H    320
 #define ART_NCOLORS  112 /* = ART_COLORS in src/ui/theme.h */
 
-/* board bits (cat_entry_t.boards; 0 = not known) */
-#define BOARD_BIT_M1 1
-#define BOARD_BIT_M2 2
-#define BOARD_BIT_Z0 4
+/* The boards the launcher runs on, as frank-sdk names them: a bit each, in
+ * this order (cat_entry_t.boards; 0 = not known) */
+#define BOARD_NAMES {"M1", "M2", "Z0", "NA", "NB", "FZ", "FN", "OP", "AF", "OL", "PB", "TW"}
+#define BOARD_COUNT 12
+extern const char board_names[BOARD_COUNT][3];
 
 typedef enum {
     UF2_OK = 0,
@@ -43,7 +44,7 @@ typedef struct {
     char website[96];
     char controls[256];
     char description[1024];
-    uint8_t boards;
+    uint16_t boards;
     uint8_t status;     /* uf2_status_t (UF2_OK until cat_check() has looked) */
     bool checked;       /* the UF2 header has been read */
     bool has_art;       /* X.bmp exists */
@@ -73,8 +74,8 @@ typedef struct {
 extern cat_entry_t *cat;
 extern int cat_count;
 
-/* PSRAM: the 8 MB at 0x11000000 (mandatory on every supported board).
- * Returns false if it does not answer. */
+/* PSRAM (8 MB, mandatory on every supported board), from frank-sdk's heap.
+ * pmem_init: false if there is none. */
 bool pmem_init(void);
 void *pmem_alloc(uint32_t size);
 void *pmem_scratch(uint32_t size);
@@ -98,7 +99,7 @@ void cat_check(int i);
 const art_t *cat_art(int i);
 
 /* This board's bit, and whether entry i says it is built for another board. */
-uint8_t cat_board_bit(void);
+uint16_t cat_board_bit(void);
 bool cat_wrong_board(int i);
 
 #endif
