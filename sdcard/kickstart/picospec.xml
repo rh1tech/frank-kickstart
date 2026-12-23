@@ -1,9 +1,0 @@
-<firmware>
-  <title>pico-spec</title>
-  <version>1.2.30</version>
-  <author>DnCraptor, drewpo28, CAHbKA-IV</author>
-  <website>https://github.com/drewpo28/pico-spec</website>
-  <description>A ZX Spectrum on ESPectrum: 48K, 128K and Pentagon, AY and TurboSound. Loads TAP, TZX, SNA, Z80 and TRD files.</description>
-  <controls>PS/2 or USB keyboard, gamepad as Kempston. F1: menu, F5: load, F6: tape.</controls>
-  <boards>m1 m2 z0</boards>
-</firmware>

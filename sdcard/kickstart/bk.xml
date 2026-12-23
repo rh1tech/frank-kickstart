@@ -1,9 +1,0 @@
-<firmware>
-  <title>BK-0010/0011M</title>
-  <version>1.5.6</version>
-  <author>DnCraptor, konst-st and others</author>
-  <website>https://github.com/DnCraptor/PICO-BK</website>
-  <description>The Soviet BK-0010, BK-0010-01 and BK-0011M, PDP-11 home computers. AY and Covox sound, disk images and save states.</description>
-  <controls>PS/2 or USB keyboard, NES gamepad. Ctrl+F1-F8: save, Alt+F1-F8: load.</controls>
-  <boards>m1 m2 z0</boards>
-</firmware>

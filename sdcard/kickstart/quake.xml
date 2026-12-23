@@ -1,9 +1,0 @@
-<firmware>
-  <title>Quake</title>
-  <version>RC2</version>
-  <author>DnCraptor, wbcbz7</author>
-  <website>https://github.com/DnCraptor/quakegeneric</website>
-  <description>Quake, id Software's 1996 shooter, on quakegeneric. Plays the shareware or registered PAK files from the SD card.</description>
-  <controls>PS/2 or USB keyboard and mouse: WASD/arrows, mouse look, Ctrl: fire.</controls>
-  <boards>m1 m2 z0</boards>
-</firmware>

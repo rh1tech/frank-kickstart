@@ -96,6 +96,8 @@ protea32).
 
 ### Other authors
 
+Only pico-speccy and SpeccyP are listed. Murmulator OS is kept out: it is its
+own launcher and uses the same flash. Other authors looked at for this list:
 DnCraptor, drewpo28, xrip and billgilbert7000. xrip's own releases are 2023–2024
 RP2040 builds without a board token; the current RP2350 builds of his emulators
 are published from the DnCraptor forks, so they are listed under DnCraptor.
@@ -104,25 +106,8 @@ are published from the DnCraptor forks, so they are listed under DnCraptor.
 
 | Firmware (version) | SD entry | M1 asset | M2 asset | Z0 asset | Flash risk | Notes |
 |---|---|---|---|---|---|---|
-| DnCraptor/PICO-BK (v.1.5.6) | `bk` | `m1p2-bk-VGA-HDMI-400MHz-I2S-1.5.6.uf2` | `m2p2-bk-VGA-HDMI-400MHz-I2S-1.5.6.uf2` | `z0p2-bk-VGA-HDMI-400MHz-I2S-1.5.6.uf2` | none (no flash writes) | z0p2 builds are new in 1.5.6 (I2S and PWM). The `m1p1` builds are RP2040 |
-| drewpo28/pico-spec (1.2.30) | `picospec` | `m1p2-spec-VGA-HDMI-1.2.30.uf2` | `m2p2-spec-VGA-HDMI-1.2.30.uf2` | `z0p2-spec-VGA-HDMI-1.2.30.uf2` | low: 4 MB link map; the MIDI (GM) bank sits at `0x180000`–`0x400000` and is written only when the bank is provisioned; custom ROMs stay inside the image. Ends `0x1017AA00` | drewpo28's fork carries pico-spec on (1.2.18–1.2.30); DnCraptor/pico-spec is still at v.1.2.17. Asset names no longer carry the clock. Credits DnCraptor and drewpo28 |
 | drewpo28/pico-speccy (1.1.1) | `speccy` | `m1p2-speccy-VGA-HDMI-4MB-1.1.1.uf2` | `m2p2-speccy-VGA-HDMI-HSTX-4MB-1.1.1.uf2` | `z0p2-speccy-VGA-HDMI-4MB-1.1.1.uf2` | low with the **-4MB** builds (see below); **the -16MB builds collide** | Successor of pico-spec: 48K to +3, Pentagon, Profi, Quorum, ALF; MIDI and Betadisk. PSRAM recommended. 1.1.2 is a pre-release |
-| drewpo28/pico-amiga (0.1.0) | `amiga` | `m1p2-amiga-0.1.0.uf2` | `m2p2-amiga-0.1.0.uf2` | `z0p2-amiga-0.1.0.uf2` | none: no flash writes on the device. Ends `0x1035C900` | Needs 8 MB QSPI PSRAM and a Kickstart ROM (built in, or a 256/512 KB file in `/pico-amiga`); set 504 MHz in Options > Overclock. M2 uses HSTX, M1 PIO. The 0.1.1 pre-release also fits (ends `0x105DDD00`) |
 | billgilbert7000/SpeccyP (1.8.0, `release/` folder) | `speccyp` | `SpeccyP_1.8.0_m1p2.uf2` | `SpeccyP_1.8.0_m2p2.uf2` (+1 HDMI audio) | `SpeccyP_1.8.0_z0p2.uf2` (+1 PCM5122) | none (no flash writes) | No GitHub releases; the `release/` folder still tops out at 1.8.0 |
-| DnCraptor/quakegeneric (RC2, assets 1.09) | `quake` | `m1p2-quake-VGA-HDMI-…-504MHz-P100MHz-1.09.uf2` | `m2p2-quake-VGA-HDMI-HSTX-504MHz-P100MHz-1.09.uf2` | `z0p2-quake-VGA-HDMI-252MHz-P100MHz-1.09.uf2` | none (writes only inside its own image) | No release after RC2 |
-| DnCraptor/pico-gameboy (v.3.2.9) | `gameboy` | `m1p2-gameboy-color-HDMI-378-I2S-3.2.9.uf2` | `m2p2-gameboy-color-HDMI-378-I2S-3.2.9.uf2` | `z0p2-gameboy-color-HDMI-378-I2S-3.2.9.uf2` | none: ROM cache after the image, stops 512 KB below the flash end on purpose. Ends `0x10051A00` | Peanut-GB core. Also 252/504 MHz, PWM and VGA variants |
-| DnCraptor/pico-wonderswan (v.1.0.6) | `wswan` | `m1p2-wonderswan-HDMI-I2S-1.0.6.uf2` | `m2p2-wonderswan-HDMI-I2S-1.0.6.uf2` | `z0p2-wonderswan-HDMI-I2S-1.0.6.uf2` | none: flash fallback slot at 2 MB, refused past flash end − 512 KB. Ends `0x10087300` | Oswan core. PSRAM recommended |
-| DnCraptor/pico-watara (v.2.2.1) | `watara` | `m1p2-watara-HDMI-I2S-2.2.1.uf2` | `m2p2-watara-HDMI-I2S-2.2.1.uf2` | `z0p2-watara-HDMI-I2S-2.2.1.uf2` | none: ROMs in PSRAM or a ≤64 KB slot after the image. Ends `0x10040E00` | Potator core. 48 variants (TV, VGA too) |
-| DnCraptor/pico-gamate (v.3.1.2) | `gamate` | `m1p2-gamate-HDMI-I2S-3.1.2.uf2` | `m2p2-gamate-HDMI-I2S-3.1.2.uf2` | `z0p2-gamate-HDMI-I2S-3.1.2.uf2` | none: small slot after the image. Ends `0x10050B00` | The M2 list also has a stray 3.1.1 and a 3.1.2-1 asset; use the plain 3.1.2 |
-| DnCraptor/pico-z26 (v.4.0.7) | `atari2600` | `m1p2-z26-HDMI-I2S-4.0.7.uf2` | `m2p2-z26-HDMI-I2S-4.0.7.uf2` | `z0p2-z26-HDMI-I2S-4.0.7.uf2` | none: last ROM kept just after the image (≤512 KB). Ends `0x10047700` | z26 core. DnCraptor/pico-atari2600 has no releases |
-| DnCraptor/pico-j2me (v.0.1.1) | `j2me` | `m1p2-j2me-HDMI-I2S-378MHz-0.1.1.uf2` | `m2p2-j2me-HDMI-I2S-378MHz-0.1.1.uf2` | `z0p2-j2me-HDMI-I2S-378MHz-0.1.1.uf2` | none: no flash writes. Ends `0x1007DB00` | Nano Java VM. QSPI PSRAM needed for real games; JARs in `/j2me`. 504 MHz variants exist |
-| DnCraptor/emu80v4 (v.0.7.6-vector) | `vector06c` | `m1p2-v06c-400-HDMI-DVI-0.7.6.uf2` | `m2p2-v06c-400-HDMI-DVI-0.7.6.uf2` | `z0p2-v06c-400-HDMI-DVI-0.7.6.uf2` | none: the flash-writing USB drivers are not linked. Ends `0x10063600` | One repository, one tag per machine; this tag is not marked Latest |
-| DnCraptor/emu80v4 (v.0.7.1-korvet) | `korvet` | `m1p2-korvet-400-HDMI-DVI-0.7.1.uf2` | `m2p2-korvet-400-HDMI-DVI-0.7.1.uf2` | `z0p2-korvet-400-HDMI-DVI-0.7.1.uf2` | none. Ends `0x10064B00` | Korvet PK8020, boots CP/M disk images |
-| DnCraptor/emu80v4 (v.0.5.4-lvov) | `lvov` | `m1p2-lvov-400-HDMI-DVI-0.5.4.uf2` | `m2p2-lvov-400-HDMI-DVI-0.5.4.uf2` | – | none. Ends `0x1002EC00` | PK-01 Lvov. No Z0 build |
-| DnCraptor/pico-alf (v1.2.B) | `alf` | `m1p2-alf-378-PWM-HDMI-1.2.B.uf2` | `m2p2-alf-378-PWM-HDMI-1.2.B.uf2` | – (`z0p1` only, RP2040) | none: cartridges go to ROM arrays inside the image. Ends `0x1019F100` | ALF TV Game. The only HDMI build has PWM sound (I2S builds are VGA only) |
-| DnCraptor/murmulator-tester (v.1.2.2) | `tester` | `m1p2-murmulator-tester-VGA-HDMI-1.2.2.uf2` | `m2p2-murmulator-tester-VGA-HDMI-1.2.2.uf2` | – | low: the flash self-test erases and programs one sector at `0x20000`, inside the app area. Ends `0x1001C900` | v.1.2.4 is a pre-release with fewer assets. Overlaps frank-gamepad / frank-test |
-| DnCraptor/pico-lynx (v.2.1.3) | `lynx` | `m1pX-lynx-2.1.3.zip` → `m1p2-lynx-HDMI-I2S-TDA1387.uf2` | `m2pX-lynx-2.1.3.zip` → `m2p2-lynx-HDMI-I2S-TDA1387.uf2` | – | none: ROM slot after the image, refused past flash end − 512 KB. Ends `0x1002D100` | Handy core. Old release (March 2025), UF2s inside a zip |
-| DnCraptor/pico-sms (v.2.1.3) | `sms` | `m1pX-sms-gg-2.1.3.zip` → `m1p2-sms-HDMI-I2S-TDA1387.uf2` | `m2pX-sms-gg-2.1.3.zip` → `m2p2-sms-HDMI-I2S-TDA1387.uf2` | – | low: the ROM is written right after the image; the size check would allow ~16 MB but SMS/GG ROMs are ≤1 MB. Ends `0x1003D100` | SMS Plus core. xrip/pico-sms releases are RP2040 only |
 
 Skipped although compatible: DnCraptor/pico-nes v.3.0.4 (`dendy`; InfoNES, a
 duplicate of frank-nes), and DnCraptor's forks of frank-386 (murm386 v.1.18),
@@ -197,10 +182,7 @@ name without `frank-`.** For example `nes`, `snes`, `idtech1`, `war1`,
 `castle`. frank-ecat has one firmware per machine family, so it gets one entry
 per family: `ecat-<machine>` (`ecat-bk`, `ecat-uknc`, …), the machine part of
 `frank-ecat-<machine>`. Third-party firmware gets a short name for what it
-runs: `bk` (PICO-BK), `picospec`, `speccy` (pico-speccy), `speccyp`, `quake`,
-`amiga`, `gameboy`, `wswan`, `watara`, `gamate`, `atari2600` (pico-z26),
-`j2me`, `vector06c`, `korvet` and `lvov` (emu80v4 tags), `alf`, `tester`
-(murmulator-tester), `lynx`, `sms`. Download the build for your board from the
+runs: `speccy` (pico-speccy), `speccyp`. Download the build for your board from the
 tables above and rename the release UF2 to `<name>.uf2`, for example:
 
 ```
