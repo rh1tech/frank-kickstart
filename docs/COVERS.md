@@ -57,8 +57,6 @@ non-free hardware photos (alf, ecat-e85, ecat-irisha) are the copyright of their
 | vector06c | [File:Vector-06c.JPG](https://commons.wikimedia.org/wiki/File:Vector-06c.JPG) | Sergei Frolov | CC BY-SA 3.0 | Vector-06C; BiRefNet cutout; Commons file: Vector-06c.JPG |
 | video | [File:Super-8-mm-film-on-a-spool-02.jpg](https://commons.wikimedia.org/wiki/File:Super-8-mm-film-on-a-spool-02.jpg) | CEphoto, Uwe Aranas | CC BY-SA 3.0 | custom luminance flood cut-out of the white background and floor shadow (reel.py) -> PNG, then mkcover cutout |
 | war1 | [File:Warcraft_-_Orcs_%26_Humans_Coverart.png](https://en.wikipedia.org/wiki/File:Warcraft_-_Orcs_%26_Humans_Coverart.png) | Blizzard Entertainment | box art, copyright Blizzard Entertainment, used for identification | MS-DOS CD-ROM box front, 252x320; image mode |
-| war2 | [Warcraft-2-Tides-Of-Darkness-Pc.jpg](https://en.wikipedia.org/wiki/File:Warcraft-2-Tides-Of-Darkness-Pc.jpg) | Blizzard Entertainment | box art, copyright publisher, used for identification | PC box (no PSX cover found); also used for war2pc |
-| war2pc | (same as war2) | Blizzard Entertainment | box art, copyright publisher, used for identification | |
 | watara | [File:Watara-Supervision-Tilted.jpg](https://commons.wikimedia.org/wiki/File:Watara-Supervision-Tilted.jpg) | Evan-Amos | Public domain | mkcover cutout --remove-bg 40 (white background) |
 | wolf3d | [File:Wolfenstein-3d.jpg](https://en.wikipedia.org/wiki/File:Wolfenstein-3d.jpg) | id Software / Apogee | box art, copyright id Software / Apogee, used for identification | PC box front, 251x396; image mode |
 | wswan | [File:WonderSwan-Color-Blue-Left.png](https://commons.wikimedia.org/wiki/File:WonderSwan-Color-Blue-Left.png) | Evan-Amos | CC0 | mkcover cutout (PNG alpha) |

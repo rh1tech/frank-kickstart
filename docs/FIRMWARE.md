@@ -71,7 +71,6 @@ clock).
 | frank-test (after v1.13) | (all RP2350) | `frank-test_X_YY_rp2350a.uf2`, `..._rp2350b.uf2` | none after 1.13: started from here, its settings go to `0xFBE000`. **1.13 and older write over the launcher** | Supported | No SD entry |
 | frank-video (v2.00) | M1 M2 Z0 NA NB FZ FN OP AF OL PB | `<board>_frank-video_2_00.uf2` | none | Supported | SD entry `video` |
 | frank-war1 (v2.00) | M1 M2 Z0 NA NB FZ FN OP AF OL | `<board>_frank-war1_2_00.uf2` | none | Supported | SD entry `war1` |
-| frank-war2 (v2.00) | M1 M2 Z0 NA NB FZ FN OP AF OL | `<board>_frank-war2_2_00.uf2`, `<board>_frank-war2-pc_2_00.uf2` | none | Supported | SD entries `war2` (PSX), `war2pc` (PC) |
 | frank-wolf3d (v1.01) | M1 M2 | `frank-wolf3d_<m1\|m2>_1_01.uf2` (+1 each, 504 MHz) | none | Supported | SD entry `wolf3d` |
 | frank-xt8086 (v1.00) | own board | `frank-xt8086-1.00.uf2` | – | Out of scope | xt8086 beta board (real 8086) |
 | frank-neogeo (after v1.00) | M1 M2 NA NB FZ FN AF OL | `<board>_frank-neogeo_X_YY.uf2` | none since the `__frank_flash_reserve` in its CMakeLists.txt: games end at `0xFB0000`. **1.00 writes over the launcher** with a big game | Supported | SD entry `neogeo` |
