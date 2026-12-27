@@ -1,9 +1,9 @@
 <firmware>
   <title>Sega Genesis</title>
-  <version>1.02</version>
-  <author>Mikhail Matveev; Gwenesis by bzhxx</author>
+  <version>2.02</version>
+  <author>Mikhail Matveev, Gwenesis by bzhxx</author>
   <website>https://github.com/rh1tech/frank-genesis</website>
   <description>A Sega Genesis / Mega Drive on Gwenesis, with YM2612 FM sound, 3- and 6-button pads and save states. ROMs load from the SD card.</description>
   <controls>NES/SNES/USB pad or keyboard (arrows, A/S/D, Enter). Select+Start or Esc: settings.</controls>
-  <boards>m1 m2</boards>
+  <boards>m1 m2 z0 na nb op ol pb</boards>
 </firmware>

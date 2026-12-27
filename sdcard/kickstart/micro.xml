@@ -1,9 +1,9 @@
 <firmware>
   <title>BBC Micro</title>
-  <version>2.01</version>
-  <author>Mikhail Matveev; B-em</author>
+  <version>3.00</version>
+  <author>Mikhail Matveev, B-em</author>
   <website>https://github.com/rh1tech/frank-micro</website>
-  <description>A BBC Micro Model B and Master 128 on B-em, with the OS, BASIC and DFS ROMs built in. Disc images stream from the SD card.</description>
+  <description>A BBC Micro Model B and Master 128 on B-em. Disc images stream from the SD card, and the ROMs, which you supply, come from it too.</description>
   <controls>PS/2 or USB keyboard, NES/SNES/USB pad. F11: discs, F12: settings, Ctrl+Alt+Del: reset.</controls>
-  <boards>m1 m2 z0 na nb fz fn af ol</boards>
+  <boards>m1 m2 z0 na nb fz fn op af ol pb</boards>
 </firmware>

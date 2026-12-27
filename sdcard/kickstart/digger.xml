@@ -1,7 +1,7 @@
 <firmware>
   <title>Digger</title>
   <version>1.01</version>
-  <author>Mikhail Matveev; Andrew Jenner</author>
+  <author>Mikhail Matveev, Andrew Jenner</author>
   <website>https://github.com/rh1tech/frank-digger</website>
   <description>Digger Remastered, the 1983 PC arcade game: tunnel for emeralds and gold and dodge the Nobbins. CGA graphics, two players.</description>
   <controls>PS/2 or USB keyboard. Arrows: move, F1: fire/start, Space: pause, F7: music, F9: sound.</controls>

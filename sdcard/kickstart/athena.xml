@@ -1,0 +1,8 @@
+<firmware>
+  <title>Athena</title>
+  <version>1.02</version>
+  <author>Mikhail Matveev</author>
+  <website>https://github.com/rh1tech/athena</website>
+  <description>A small language model on FRANK, in English and Russian.</description>
+  <boards>m2 z0</boards>
+</firmware>

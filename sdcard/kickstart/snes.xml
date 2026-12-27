@@ -1,9 +1,9 @@
 <firmware>
   <title>SNES</title>
-  <version>1.11</version>
-  <author>Mikhail Matveev; Snes9x, xrip</author>
+  <version>2.00</version>
+  <author>Mikhail Matveev, Snes9x, xrip</author>
   <website>https://github.com/rh1tech/frank-snes</website>
   <description>A Super Nintendo on Snes9x, with SuperFX and C4 chips, save states and the mouse. A ROM browser with cover art.</description>
   <controls>SNES/NES/USB pad or keyboard (arrows, X, Z, S, A). Select+Start+A or F12: settings.</controls>
-  <boards>m1 m2</boards>
+  <boards>m1 m2 z0 na nb fz fn op ol pb</boards>
 </firmware>

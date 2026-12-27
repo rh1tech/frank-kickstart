@@ -1,9 +1,9 @@
 <firmware>
   <title>NES</title>
-  <version>1.12</version>
-  <author>Mikhail Matveev; QuickNES</author>
+  <version>2.02</version>
+  <author>Mikhail Matveev, QuickNES</author>
   <website>https://github.com/rh1tech/frank-nes</website>
   <description>A NES / Famicom / Dendy on QuickNES, with expansion audio and save states. A ROM browser with cover art on the SD card.</description>
   <controls>NES/SNES/USB pad or keyboard (arrows, Z, X, Enter, Space). Select+Start or F12: settings.</controls>
-  <boards>m1 m2 z0</boards>
+  <boards>m1 m2 z0 na nb fz fn op af ol pb</boards>
 </firmware>

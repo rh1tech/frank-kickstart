@@ -1,9 +1,9 @@
 <firmware>
   <title>Agat (eCat)</title>
-  <version>1.00</version>
+  <version>2.00</version>
   <author>Mikhail Matveev, Mikhail Revzin</author>
   <website>https://github.com/rh1tech/frank-ecat</website>
-  <description>Agat-7 and Agat-9, the Soviet Apple II relatives, with their 140 KB and 840 KB disk drives. Emulated by eCat3; ROMs are built in.</description>
+  <description>Agat-7 and Agat-9, the Soviet Apple II relatives, with their 140 KB and 840 KB disk drives. Emulated by eCat3; ROMs are built in, except the 140 KB drive's (see the README).</description>
   <controls>USB keyboard. F11: file browser, F12: settings; a key at power-on picks the model.</controls>
-  <boards>m2</boards>
+  <boards>m1 m2 z0 na nb fz fn op af ol pb</boards>
 </firmware>

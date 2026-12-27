@@ -1,0 +1,8 @@
+<firmware>
+  <title>Amiga (FRANK)</title>
+  <version>2.04</version>
+  <author>Mikhail Matveev</author>
+  <website>https://github.com/rh1tech/frank-amiga</website>
+  <description>Amiga emulator for FRANK: A500, A500+, A600, A1200 and CD32.</description>
+  <boards>m1 m2 z0 na nb fz fn op af ol</boards>
+</firmware>
