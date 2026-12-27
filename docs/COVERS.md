@@ -28,6 +28,18 @@ identifies the firmware.
 | ecat-rk86 | [File:Radio86RK.png](https://commons.wikimedia.org/wiki/File:Radio86RK.png) | Audriusa | Public domain | A real home-built Radio-86RK board (the kit had no standard case; no free photo of a cased one found); GrabCut cut-out; cutout mode |
 | ecat-uknc | [Файл:MC0511.jpg](https://ru.wikipedia.org/wiki/Файл:MC0511.jpg) | Пользователь ЭВМ (ru.wikipedia) | Public domain | Elektronika MS 0511 on white, 2048x1448 (chosen over Commons UKNC.jpg, whose grey background did not cut cleanly); cutout --remove-bg 30 |
 | ecat-unior | [File:%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80_%D0%AE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%D0%A4%D0%92-6506.jpg](https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80_%D0%AE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%D0%A4%D0%92-6506.jpg) | Alemorf | CC BY-SA 4.0 | Junior FV-6506 on a wooden table; GrabCut cut-out; cutout mode |
+| emu80-bashkiria | frank-emu80's welcome drawing of the machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |
+| emu80-byte | frank-emu80's welcome drawing of the machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |
+| emu80-korvet | frank-emu80's welcome drawing of the machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |
+| emu80-lvov | frank-emu80's welcome drawing of the machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |
+| emu80-mikro80 | frank-emu80's welcome drawing of the machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |
+| emu80-okean | frank-emu80's welcome drawing of the machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |
+| emu80-partner | frank-emu80's welcome drawing of the machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |
+| emu80-pk8000 | frank-emu80's welcome drawing of the machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |
+| emu80-rk | frank-emu80's welcome drawing of the machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |
+| emu80-spec | frank-emu80's welcome drawing of the machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |
+| emu80-spmx | frank-emu80's welcome drawing of the machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |
+| emu80-vector | frank-emu80's welcome drawing of the machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |
 | fodder | `frank-fodder/frank/screens/screen8.png` | Mikhail Matveev | the picture in it: the game's or system's owners, used for identification | the firmware's own screen; screenshot mode |
 | gamepad | [File:Nintendo-Entertainment-System-NES-Controller-FL.png](https://commons.wikimedia.org/wiki/File:Nintendo-Entertainment-System-NES-Controller-FL.png) | Evan-Amos, modified by Gunnar.offel | Public domain | mkcover cutout (PNG alpha) |
 | genesis | [File:Sega-Genesis-3But-Cont.jpg](https://commons.wikimedia.org/wiki/File:Sega-Genesis-Mod1-Bare-criscoedit.png + https://commons.wikimedia.org/wiki/File:Sega-Genesis-3But-Cont.jpg) | Evan-Amos, edited by uploader + Evan-Amos | Public domain + Public domain | mkcover cutout; composite of the Model 1 console (PNG alpha) and the 3-button controller (white background removed) placed in front |
@@ -53,7 +65,6 @@ Not in the hub:
 
 | Entry | Picture | Author | Licence | Notes |
 |---|---|---|---|---|
-| emu80-* | frank-emu80's welcome drawing of each machine (`tools/host_render.sh`) | Mikhail Matveev | GPL-3.0-or-later | screenshot mode |
 | blood | `frank-build/screenshots/blood.png` | Mikhail Matveev | the picture in it: the game's owners, used for identification | the firmware's own screen; screenshot mode |
 | duke3d | `frank-build/screenshots/duke3d.png` | Mikhail Matveev | the picture in it: the game's owners, used for identification | the firmware's own screen; screenshot mode |
 | redneck | `frank-build/screenshots/redneck.png` | Mikhail Matveev | the picture in it: the game's owners, used for identification | the firmware's own screen; screenshot mode |
