@@ -77,9 +77,12 @@ set(CMAKE_CXX_STANDARD 17)
 pico_sdk_init()
 add_subdirectory(${FRANK_SDK_PATH} frank-sdk)
 
-# the PIO makes its pixels at 252 or 504 MHz only
-if(FRANK_HDMI_BACKEND STREQUAL "hstx")
-    set(KS_CLOCK FRANK_CPU_MHZ=378)
+# the PIO makes its pixels at 252 or 504 MHz only; HSTX at 252: many TVs
+# take no HDMI from 378 MHz. -DKS_CPU_MHZ=... for another clock on the bench
+if(KS_CPU_MHZ)
+    set(KS_CLOCK FRANK_CPU_MHZ=${KS_CPU_MHZ})
+elseif(FRANK_HDMI_BACKEND STREQUAL "hstx")
+    set(KS_CLOCK FRANK_CPU_MHZ=252)
 else()
     set(KS_CLOCK FRANK_CPU_MHZ=504 FRANK_VREG=VREG_VOLTAGE_1_60)
 endif()

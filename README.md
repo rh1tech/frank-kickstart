@@ -170,7 +170,7 @@ tools/host_render.sh             # PNGs of every screen in build-host/ (FK_PIO=1
 
 ## Technical Notes
 
-- The CPU runs at 378 MHz on the HSTX boards and at 504 MHz on M1 and Z0.
+- The CPU runs at 252 MHz on the HSTX boards (many TVs take no HDMI from 378 MHz) and at 504 MHz on M1 and Z0.
 - The launcher has 256 KB of flash: the big fonts and the board's picture are compressed (`tools/pack.py`) and unpacked into the PSRAM at the start.
 - Core 1 runs only the video scan-out and the music's decoder, entirely from SRAM, so the flash is written while the picture stays up (each erase/program runs from RAM with core 0's interrupts off, the QMI timing restored after). `tools/check_ram.py`, run by every build, follows what core 1 calls and stops the build if any of it is in the flash.
 - The 300 KB framebuffer is in SRAM; screens are composed in PSRAM and copied in, the catalogue and a 16-cover cache are in PSRAM too.
