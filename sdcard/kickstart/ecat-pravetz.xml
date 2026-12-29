@@ -1,6 +1,6 @@
 <firmware>
   <title>Pravetz (eCat)</title>
-  <version>2.00</version>
+  <version>2.01</version>
   <author>Mikhail Matveev, Mikhail Revzin</author>
   <website>https://github.com/rh1tech/frank-ecat</website>
   <description>The Bulgarian Pravetz-82, -8M, -8A and -8C (Apple II) and the Pravetz-8D (Oric). Emulated by eCat3. Their ROMs go on the card: see the README.</description>

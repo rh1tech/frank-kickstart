@@ -1,6 +1,6 @@
 <firmware>
   <title>Cannon Fodder</title>
-  <version>2.00</version>
+  <version>2.01</version>
   <author>Mikhail Matveev, Open Fodder</author>
   <website>https://github.com/rh1tech/frank-fodder</website>
   <description>Cannon Fodder on Open Fodder, from the Amiga or PC data, with Amiga Paula sound. Needs the game data in /fodder.</description>

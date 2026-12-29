@@ -1,6 +1,6 @@
 <firmware>
   <title>Amstrad CPC</title>
-  <version>3.00</version>
+  <version>3.01</version>
   <author>Mikhail Matveev, Caprice32</author>
   <website>https://github.com/rh1tech/frank-cpc</website>
   <description>An Amstrad CPC 464, 664 and 6128 on Caprice32 with AY sound. Loads DSK and IPF disks, CDT tapes and CPR cartridges.</description>

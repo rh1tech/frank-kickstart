@@ -1,6 +1,6 @@
 <firmware>
   <title>Apple //e</title>
-  <version>3.00</version>
+  <version>3.01</version>
   <author>Mikhail Matveev, DnCraptor</author>
   <website>https://github.com/rh1tech/frank-apple</website>
   <description>An Apple //e on MII: 65C02 and every video mode up to Double Hi-Res. Loads DSK, NIB and WOZ disks from the SD card, and the ROMs, which you supply.</description>

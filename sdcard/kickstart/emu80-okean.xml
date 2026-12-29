@@ -1,6 +1,6 @@
 <firmware>
   <title>Okean-240.2</title>
-  <version>1.00</version>
+  <version>1.01</version>
   <author>Mikhail Matveev, Viktor Pykhonin</author>
   <website>https://github.com/rh1tech/frank-emu80</website>
   <description>The Okean-240.2. Emulated by Emu80; ROMs are built in.</description>

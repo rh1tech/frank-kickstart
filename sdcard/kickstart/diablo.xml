@@ -1,6 +1,6 @@
 <firmware>
   <title>Diablo</title>
-  <version>1.07</version>
+  <version>1.08</version>
   <author>Mikhail Matveev, DevilutionX</author>
   <website>https://github.com/rh1tech/frank-diablo</website>
   <description>Blizzard's 1996 action RPG on DevilutionX 1.5.5 at 640x480, HDMI sound, 504 MHz. Needs DIABDAT.MPQ or spawn.mpq in /diablo.</description>

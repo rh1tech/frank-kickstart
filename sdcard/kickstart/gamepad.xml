@@ -1,6 +1,6 @@
 <firmware>
   <title>Gamepad Tester</title>
-  <version>1.02</version>
+  <version>1.03</version>
   <author>Mikhail Matveev</author>
   <website>https://github.com/rh1tech/frank-gamepad</website>
   <description>A USB gamepad mapping tool for HID and XInput pads: press each button as asked and it writes gamepad_VID_PID.txt to the SD card.</description>

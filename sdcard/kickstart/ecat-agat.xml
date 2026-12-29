@@ -1,6 +1,6 @@
 <firmware>
   <title>Agat (eCat)</title>
-  <version>2.00</version>
+  <version>2.01</version>
   <author>Mikhail Matveev, Mikhail Revzin</author>
   <website>https://github.com/rh1tech/frank-ecat</website>
   <description>Agat-7 and Agat-9, the Soviet Apple II relatives, with their 140 KB and 840 KB disk drives. Emulated by eCat3; ROMs are built in, except the 140 KB drive's (see the README).</description>

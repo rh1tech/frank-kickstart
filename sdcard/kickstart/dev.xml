@@ -1,6 +1,6 @@
 <firmware>
   <title>FRANK Dev</title>
-  <version>1.00</version>
+  <version>1.01</version>
   <author>Mikhail Matveev</author>
   <website>https://github.com/rh1tech/frank-dev</website>
   <description>A programming workstation for FRANK: file manager, IDE and compilers on the board.</description>
