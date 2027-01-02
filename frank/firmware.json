@@ -67,8 +67,11 @@
     }
   },
   "screenshots": [
-    "screens/screen2.png",
-    "screens/screen3.png"
+    "screens/welcome.png",
+    "screens/snes.png",
+    "screens/quake2.png",
+    "screens/diablo.png",
+    "screens/installing.png"
   ],
   "entries": [
     {
