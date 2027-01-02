@@ -1,6 +1,6 @@
 <firmware>
   <title>NES</title>
-  <version>2.03</version>
+  <version>2.04</version>
   <author>Mikhail Matveev, QuickNES</author>
   <website>https://github.com/rh1tech/frank-nes</website>
   <description>A NES / Famicom / Dendy on QuickNES, with expansion audio and save states. A ROM browser with cover art on the SD card.</description>

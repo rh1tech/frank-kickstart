@@ -1,6 +1,6 @@
 <firmware>
   <title>MPEG Video Player</title>
-  <version>2.03</version>
+  <version>2.04</version>
   <author>Mikhail Matveev, pl_mpeg</author>
   <website>https://github.com/rh1tech/frank-video</website>
   <description>An MPEG-1 video player: films up to 640x360 with stereo sound, streamed from the SD card, over HDMI or composite, with CRT and VHS effects.</description>

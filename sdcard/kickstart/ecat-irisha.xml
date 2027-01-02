@@ -1,6 +1,6 @@
 <firmware>
   <title>Irisha (eCat)</title>
-  <version>2.01</version>
+  <version>2.02</version>
   <author>Mikhail Matveev, Mikhail Revzin</author>
   <website>https://github.com/rh1tech/frank-ecat</website>
   <description>The Irisha school computer, with the Dialog and Kaspiy, and their floppy drives. Emulated by eCat3; ROMs are built in.</description>

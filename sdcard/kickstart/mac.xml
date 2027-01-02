@@ -1,6 +1,6 @@
 <firmware>
   <title>Macintosh</title>
-  <version>1.12</version>
+  <version>1.13</version>
   <author>Mikhail Matveev</author>
   <website>https://github.com/rh1tech/frank-mac</website>
   <description>The Macintosh Plus, SE, Classic and II family. ROMs go in /mac/roms, disk images in /mac/disks.</description>

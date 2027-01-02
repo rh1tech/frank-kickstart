@@ -1,6 +1,6 @@
 <firmware>
   <title>MSX</title>
-  <version>2.01</version>
+  <version>2.02</version>
   <author>Mikhail Matveev, fMSX</author>
   <website>https://github.com/rh1tech/frank-msx</website>
   <description>An MSX, MSX2 and MSX2+ on fMSX, with SCC+ and FM sound and save states. Loads cartridges, disks and tapes.</description>

@@ -1,6 +1,6 @@
 <firmware>
   <title>Neo Geo</title>
-  <version>1.02</version>
+  <version>1.03</version>
   <author>Mikhail Matveev</author>
   <website>https://github.com/rh1tech/frank-neogeo</website>
   <description>The arcade and home console of SNK. Games in the .neo format and the BIOS (bios/neogeo.zip) go in /neogeo.</description>

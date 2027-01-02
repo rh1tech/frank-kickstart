@@ -1,6 +1,6 @@
 <firmware>
   <title>DOOM, Heretic, Hexen, Strife</title>
-  <version>3.02</version>
+  <version>3.03</version>
   <author>Mikhail Matveev, Chocolate Doom</author>
   <website>https://github.com/rh1tech/frank-idtech1</website>
   <description>Doom, Doom II, Heretic, Hexen and Strife: the engine follows the WAD you pick.</description>

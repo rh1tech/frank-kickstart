@@ -1,6 +1,6 @@
 <firmware>
   <title>BK-0010/0011M (eCat)</title>
-  <version>2.01</version>
+  <version>2.02</version>
   <author>Mikhail Matveev, Mikhail Revzin</author>
   <website>https://github.com/rh1tech/frank-ecat</website>
   <description>The BK-0010, BK-0010-01 and BK-0011M, with the KNGMD, A16M or SMK-512 disks. Emulated by eCat3; ROMs are built in.</description>

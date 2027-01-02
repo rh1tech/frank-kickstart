@@ -1,6 +1,6 @@
 <firmware>
   <title>386 PC</title>
-  <version>1.09</version>
+  <version>1.11</version>
   <author>Mikhail Matveev, DnCraptor</author>
   <website>https://github.com/rh1tech/frank-386</website>
   <description>An i386 PC on Tiny386 that boots MS-DOS, Windows 3.x and 95, with Sound Blaster 16 and AdLib. Disks swap from the SD card.</description>

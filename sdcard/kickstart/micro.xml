@@ -1,6 +1,6 @@
 <firmware>
   <title>BBC Micro</title>
-  <version>3.01</version>
+  <version>3.02</version>
   <author>Mikhail Matveev, B-em</author>
   <website>https://github.com/rh1tech/frank-micro</website>
   <description>A BBC Micro Model B and Master 128 on B-em. Disc images stream from the SD card, and the ROMs, which you supply, come from it too.</description>

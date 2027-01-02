@@ -1,6 +1,6 @@
 <firmware>
   <title>SNES</title>
-  <version>2.03</version>
+  <version>2.04</version>
   <author>Mikhail Matveev, Snes9x, xrip</author>
   <website>https://github.com/rh1tech/frank-snes</website>
   <description>A Super Nintendo on Snes9x, with SuperFX and C4 chips, save states and the mouse. A ROM browser with cover art.</description>

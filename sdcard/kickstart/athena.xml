@@ -1,6 +1,6 @@
 <firmware>
   <title>Athena</title>
-  <version>1.03</version>
+  <version>1.04</version>
   <author>Mikhail Matveev</author>
   <website>https://github.com/rh1tech/athena</website>
   <description>A small language model on FRANK, in English and Russian.</description>
